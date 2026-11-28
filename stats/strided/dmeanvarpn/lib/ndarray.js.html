@@ -3,15 +3,15 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for strided/dmeanvarpn/lib/ndarray.js</title>
+    <title>Code coverage report for dmeanvarpn/lib/ndarray.js</title>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="../../../prettify.css" />
-    <link rel="stylesheet" href="../../../base.css" />
-    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style type='text/css'>
         .coverage-summary .sorter {
-            background-image: url(../../../sort-arrow-sprite.png);
+            background-image: url(../../sort-arrow-sprite.png);
         }
     </style>
 </head>
@@ -19,13 +19,13 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../../index.html">All files</a> / <a href="index.html">strided/dmeanvarpn/lib</a> ndarray.js</h1>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">dmeanvarpn/lib</a> ndarray.js</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">53.78% </span>
+                <span class="strong">56.3% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>64/119</span>
+                <span class='fraction'>67/119</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">53.78% </span>
+                <span class="strong">56.3% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>64/119</span>
+                <span class='fraction'>67/119</span>
             </div>
         
             
@@ -241,9 +241,9 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -346,24 +346,26 @@ var dsumpw = require( '@stdlib/blas/ext/base/dsumpw' ).ndarray;
 * @param {Float64Array} x - input array
 * @param {integer} strideX - `x` stride length
 * @param {NonNegativeInteger} offsetX - `x` starting index
-* @param {Float64Array} out - output array
-* @param {integer} strideOut - `out` stride length
-* @param {NonNegativeInteger} offsetOut - `out` starting index
-* @returns {Float64Array} output array
+* @param {Float64Array} mean - array containing an element which is overwritten by the mean
+* @param {NonNegativeInteger} offsetMean - index of the element in `mean`
+* @param {Float64Array} variance - array containing an element which is overwritten by the variance
+* @param {NonNegativeInteger} offsetVariance - index of the element in `variance`
+* @returns {void}
 *
 * @example
 * var Float64Array = require( '@stdlib/array/float64' );
 *
 * var x = new Float64Array( [ 2.0, 1.0, 2.0, -2.0, -2.0, 2.0, 3.0, 4.0 ] );
-* var out = new Float64Array( 2 );
+* var mean = new Float64Array( 1 );
+* var variance = new Float64Array( 1 );
 *
-* var v = dmeanvarpn( 4, 1, x, 2, 1, out, 1, 0 );
-* // returns &lt;Float64Array&gt;[ 1.25, 6.25 ]
+* dmeanvarpn( 4, 1, x, 2, 1, mean, 0, variance, 0 );
+* // mean =&gt; &lt;Float64Array&gt;[ 1.25 ]
+* // variance =&gt; &lt;Float64Array&gt;[ 6.25 ]
 */
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >function dmeanvarpn( N, correction, x, strideX, offsetX, out, strideOut, offsetOut ) { // eslint-disable-line max-len</span></span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >function dmeanvarpn( N, correction, x, strideX, offsetX, mean, offsetMean, variance, offsetVariance ) { // eslint-disable-line max-len</span></span>
 <span class="cstat-no" title="statement not covered" >	var mu;</span>
 <span class="cstat-no" title="statement not covered" >	var ix;</span>
-<span class="cstat-no" title="statement not covered" >	var io;</span>
 <span class="cstat-no" title="statement not covered" >	var M2;</span>
 <span class="cstat-no" title="statement not covered" >	var M;</span>
 <span class="cstat-no" title="statement not covered" >	var d;</span>
@@ -372,28 +374,27 @@ var dsumpw = require( '@stdlib/blas/ext/base/dsumpw' ).ndarray;
 <span class="cstat-no" title="statement not covered" >	var i;</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >	ix = offsetX;</span>
-<span class="cstat-no" title="statement not covered" >	io = offsetOut;</span>
 <span class="cstat-no" title="statement not covered" >	if ( N &lt;= 0 ) {</span>
-<span class="cstat-no" title="statement not covered" >		out[ io ] = NaN;</span>
-<span class="cstat-no" title="statement not covered" >		out[ io+strideOut ] = NaN;</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		mean[ offsetMean ] = NaN;</span>
+<span class="cstat-no" title="statement not covered" >		variance[ offsetVariance ] = NaN;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	n = N - correction;</span>
 <span class="cstat-no" title="statement not covered" >	if ( N === 1 || strideX === 0 ) {</span>
-<span class="cstat-no" title="statement not covered" >		out[ io ] = x[ ix ];</span>
+<span class="cstat-no" title="statement not covered" >		mean[ offsetMean ] = x[ ix ];</span>
 <span class="cstat-no" title="statement not covered" >		if ( n &lt;= 0.0 ) {</span>
-<span class="cstat-no" title="statement not covered" >			out[ io+strideOut ] = NaN;</span>
+<span class="cstat-no" title="statement not covered" >			variance[ offsetVariance ] = NaN;</span>
 <span class="cstat-no" title="statement not covered" >		} else {</span>
-<span class="cstat-no" title="statement not covered" >			out[ io+strideOut ] = 0.0;</span>
+<span class="cstat-no" title="statement not covered" >			variance[ offsetVariance ] = 0.0;</span>
 <span class="cstat-no" title="statement not covered" >		}</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	// Compute an estimate for the mean:</span>
 <span class="cstat-no" title="statement not covered" >	mu = dsumpw( N, x, strideX, offsetX ) / N;</span>
 <span class="cstat-no" title="statement not covered" >	if ( isnan( mu ) ) {</span>
-<span class="cstat-no" title="statement not covered" >		out[ io ] = NaN;</span>
-<span class="cstat-no" title="statement not covered" >		out[ io+strideOut ] = NaN;</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		mean[ offsetMean ] = NaN;</span>
+<span class="cstat-no" title="statement not covered" >		variance[ offsetVariance ] = NaN;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	// Compute the sum of squared differences from the mean...</span>
 <span class="cstat-no" title="statement not covered" >	M2 = 0.0;</span>
@@ -407,13 +408,12 @@ var dsumpw = require( '@stdlib/blas/ext/base/dsumpw' ).ndarray;
 <span class="cstat-no" title="statement not covered" >	// Compute an error term for the mean:</span>
 <span class="cstat-no" title="statement not covered" >	c = M / N;</span>
 <span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >	out[ io ] = mu + c;</span>
+<span class="cstat-no" title="statement not covered" >	mean[ offsetMean ] = mu + c;</span>
 <span class="cstat-no" title="statement not covered" >	if ( n &lt;= 0.0 ) {</span>
-<span class="cstat-no" title="statement not covered" >		out[ io+strideOut ] = NaN;</span>
+<span class="cstat-no" title="statement not covered" >		variance[ offsetVariance ] = NaN;</span>
 <span class="cstat-no" title="statement not covered" >	} else {</span>
-<span class="cstat-no" title="statement not covered" >		out[ io+strideOut ] = (M2/n) - (c*(M/n));</span>
+<span class="cstat-no" title="statement not covered" >		variance[ offsetVariance ] = (M2/n) - (c*(M/n));</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
-<span class="cstat-no" title="statement not covered" >	return out;</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 &nbsp;
 &nbsp;
@@ -427,16 +427,16 @@ module.exports = dmeanvarpn;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-09-30T05:47:59.946Z
+                at 2026-11-28T23:52:53.683Z
             </div>
-        <script src="../../../prettify.js"></script>
+        <script src="../../prettify.js"></script>
         <script>
             window.onload = function () {
                 prettyPrint();
             };
         </script>
-        <script src="../../../sorter.js"></script>
-        <script src="../../../block-navigation.js"></script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
     </body>
 </html>
     
