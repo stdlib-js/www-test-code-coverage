@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>97/97</span>
+                <span class='fraction'>104/104</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>15/15</span>
+                <span class='fraction'>17/17</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>97/97</span>
+                <span class='fraction'>104/104</span>
             </div>
         
             
@@ -160,7 +160,14 @@
 <a name='L95'></a><a href='#L95'>95</a>
 <a name='L96'></a><a href='#L96'>96</a>
 <a name='L97'></a><a href='#L97'>97</a>
-<a name='L98'></a><a href='#L98'>98</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -233,25 +240,32 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">3024x</span>
-<span class="cline-any cline-yes">3024x</span>
-<span class="cline-any cline-yes">3024x</span>
-<span class="cline-any cline-yes">3024x</span>
-<span class="cline-any cline-yes">3024x</span>
-<span class="cline-any cline-yes">3024x</span>
-<span class="cline-any cline-yes">3012x</span>
-<span class="cline-any cline-yes">3024x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3017x</span>
+<span class="cline-any cline-yes">3029x</span>
 <span class="cline-any cline-yes">17x</span>
 <span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">3024x</span>
+<span class="cline-any cline-yes">3029x</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">3024x</span>
+<span class="cline-any cline-yes">3029x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">3000x</span>
-<span class="cline-any cline-yes">3024x</span>
+<span class="cline-any cline-yes">3005x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">3001x</span>
+<span class="cline-any cline-yes">3029x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -281,8 +295,10 @@
 &nbsp;
 var isnan = require( '@stdlib/math/base/assert/is-nan' );
 var ln = require( '@stdlib/math/base/special/ln' );
+var gammaln = require( '@stdlib/math/base/special/gammaln' );
 var PINF = require( '@stdlib/constants/float64/pinf' );
 var NINF = require( '@stdlib/constants/float64/ninf' );
+var SMALLEST_NORMAL = require( '@stdlib/constants/float64/smallest-normal' );
 var gammaDeriv = require( './gamma_p_derivative.js' );
 &nbsp;
 &nbsp;
@@ -347,7 +363,12 @@ function logpdf( x, alpha, beta ) {
 		// Point mass at 0...
 		return ( x === 0.0 ) ? PINF : NINF;
 	}
-	return ln( gammaDeriv( alpha, x * beta ) ) + ln( beta );
+	var d = gammaDeriv( alpha, x * beta );
+	if ( d &lt; SMALLEST_NORMAL ) {
+		// The PDF underflows (or is subnormal), so compute the log-density directly in log space to avoid `ln( 0 ) =&gt; -Infinity` and loss of digits:
+		return ( ( alpha - 1.0 ) * ln( x * beta ) ) - ( x * beta ) - gammaln( alpha ) + ln( beta );
+	}
+	return ln( d ) + ln( beta );
 }
 &nbsp;
 &nbsp;
@@ -361,7 +382,7 @@ module.exports = logpdf;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-12T18:10:23.947Z
+                at 2026-11-30T22:15:34.378Z
             </div>
         <script src="prettify.js"></script>
         <script>
