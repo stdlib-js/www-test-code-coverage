@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">99.78% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>1899/1903</span>
+                <span class='fraction'>1893/1897</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">99.78% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>1899/1903</span>
+                <span class='fraction'>1893/1897</span>
             </div>
         
             
@@ -1960,13 +1960,7 @@
 <a name='L1895'></a><a href='#L1895'>1895</a>
 <a name='L1896'></a><a href='#L1896'>1896</a>
 <a name='L1897'></a><a href='#L1897'>1897</a>
-<a name='L1898'></a><a href='#L1898'>1898</a>
-<a name='L1899'></a><a href='#L1899'>1899</a>
-<a name='L1900'></a><a href='#L1900'>1900</a>
-<a name='L1901'></a><a href='#L1901'>1901</a>
-<a name='L1902'></a><a href='#L1902'>1902</a>
-<a name='L1903'></a><a href='#L1903'>1903</a>
-<a name='L1904'></a><a href='#L1904'>1904</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">41x</span>
+<a name='L1898'></a><a href='#L1898'>1898</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">41x</span>
 <span class="cline-any cline-yes">41x</span>
 <span class="cline-any cline-yes">41x</span>
 <span class="cline-any cline-yes">41x</span>
@@ -3107,7 +3101,6 @@
 <span class="cline-any cline-yes">23x</span>
 <span class="cline-any cline-yes">23x</span>
 <span class="cline-any cline-yes">23x</span>
-<span class="cline-any cline-yes">23x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-yes">23x</span>
@@ -3115,7 +3108,6 @@
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">23x</span>
-<span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-yes">41x</span>
@@ -3603,7 +3595,6 @@
 <span class="cline-any cline-yes">23x</span>
 <span class="cline-any cline-yes">23x</span>
 <span class="cline-any cline-yes">23x</span>
-<span class="cline-any cline-yes">23x</span>
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">23x</span>
@@ -3622,7 +3613,6 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">23x</span>
-<span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-yes">4x</span>
@@ -3660,7 +3650,6 @@
 <span class="cline-any cline-yes">23x</span>
 <span class="cline-any cline-yes">23x</span>
 <span class="cline-any cline-yes">23x</span>
-<span class="cline-any cline-yes">23x</span>
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">23x</span>
@@ -3679,7 +3668,6 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">23x</span>
-<span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-yes">4x</span>
@@ -5009,7 +4997,6 @@ setReadOnly( Int64Array.prototype, 'findLastIndex', function findLastIndex( pred
 setReadOnly( Int64Array.prototype, 'forEach', function forEach( fcn, thisArg ) {
 	var buf;
 	var i;
-	var v;
 	if ( !isInt64Array( this ) ) {
 		throw new TypeError( 'invalid invocation. `this` is not a 64-bit signed integer array.' );
 	}
@@ -5018,8 +5005,7 @@ setReadOnly( Int64Array.prototype, 'forEach', function forEach( fcn, thisArg ) {
 	}
 	buf = this._buffer;
 	for ( i = 0; i &lt; this._length; i++ ) {
-		v = getInt64( buf, i );
-		fcn.call( thisArg, v, i, this );
+		fcn.call( thisArg, getInt64( buf, i ), i, this );
 	}
 });
 &nbsp;
@@ -5504,7 +5490,6 @@ setReadOnly( Int64Array.prototype, 'reduce', function reduce( reducer, initialVa
 	var buf;
 	var acc;
 	var len;
-	var v;
 	var i;
 	if ( !isInt64Array( this ) ) {
 		throw new TypeError( 'invalid invocation. `this` is not a 64-bit signed integer array.' );
@@ -5525,8 +5510,7 @@ setReadOnly( Int64Array.prototype, 'reduce', function reduce( reducer, initialVa
 		i = 1;
 	}
 	for ( ; i &lt; len; i++ ) {
-		v = getInt64( buf, i );
-		acc = reducer( acc, v, i, this );
+		acc = reducer( acc, getInt64( buf, i ), i, this );
 	}
 	return acc;
 });
@@ -5561,7 +5545,6 @@ setReadOnly( Int64Array.prototype, 'reduceRight', function reduceRight( reducer,
 	var buf;
 	var acc;
 	var len;
-	var v;
 	var i;
 	if ( !isInt64Array( this ) ) {
 		throw new TypeError( 'invalid invocation. `this` is not a 64-bit signed integer array.' );
@@ -5582,8 +5565,7 @@ setReadOnly( Int64Array.prototype, 'reduceRight', function reduceRight( reducer,
 		i = len - 2;
 	}
 	for ( ; i &gt;= 0; i-- ) {
-		v = getInt64( buf, i );
-		acc = reducer( acc, v, i, this );
+		acc = reducer( acc, getInt64( buf, i ), i, this );
 	}
 	return acc;
 });
@@ -5779,7 +5761,7 @@ module.exports = Int64Array;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-26T05:49:56.228Z
+                at 2026-12-01T05:12:33.997Z
             </div>
         <script src="prettify.js"></script>
         <script>
