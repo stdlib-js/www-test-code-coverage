@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">84.09% </span>
+                <span class="strong">87.64% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>74/88</span>
+                <span class='fraction'>78/89</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">37.5% </span>
+                <span class="strong">55.55% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>3/8</span>
+                <span class='fraction'>5/9</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">84.09% </span>
+                <span class="strong">87.64% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>74/88</span>
+                <span class='fraction'>78/89</span>
             </div>
         
             
@@ -151,7 +151,8 @@
 <a name='L86'></a><a href='#L86'>86</a>
 <a name='L87'></a><a href='#L87'>87</a>
 <a name='L88'></a><a href='#L88'>88</a>
-<a name='L89'></a><a href='#L89'>89</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
@@ -207,33 +208,34 @@
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">6008x</span>
+<span class="cline-any cline-yes">6008x</span>
+<span class="cline-any cline-yes">6008x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">6008x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">6008x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">6008x</span>
+<span class="cline-any cline-yes">6008x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">6008x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">6008x</span>
 <span class="cline-any cline-yes">6000x</span>
 <span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-yes">6000x</span>
-<span class="cline-any cline-yes">6000x</span>
+<span class="cline-any cline-yes">6008x</span>
+<span class="cline-any cline-yes">6008x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
@@ -282,6 +284,7 @@ var exp = require( '@stdlib/math/base/special/exp' );
 var ln = require( '@stdlib/math/base/special/ln' );
 var PINF = require( '@stdlib/constants/float64/pinf' );
 var FLOAT64_MAX = require( '@stdlib/constants/float64/max' );
+var FLOAT64_SMALLEST_NORMAL = require( '@stdlib/constants/float64/smallest-normal' );
 var regularisedGammaPrefix = require( './regularised_gamma_prefix.js' );
 &nbsp;
 &nbsp;
@@ -313,10 +316,10 @@ function gammaPDerivative( a, x ) {
 	if ( x &lt; 1.0 &amp;&amp; ( FLOAT64_MAX * x &lt; f1 ) ) <span class="branch-0 cbranch-no" title="branch not covered" >{</span>
 <span class="cstat-no" title="statement not covered" >		return PINF;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
-	if ( f1 === 0.0 ) <span class="branch-0 cbranch-no" title="branch not covered" >{</span>
-<span class="cstat-no" title="statement not covered" >		// Underflow in calculation, use logs instead:</span>
-<span class="cstat-no" title="statement not covered" >		f1 = (a * ln( x )) - x - gammaln( a ) - ln( x );</span>
-<span class="cstat-no" title="statement not covered" >		f1 = exp( f1 );</span>
+	if ( f1 &lt; FLOAT64_SMALLEST_NORMAL ) {
+		// Underflow in calculation (a subnormal prefix has lost most of its precision, which dividing by `x` would not restore), use logs instead:
+		f1 = (a * ln( x )) - x - gammaln( a ) - ln( x );
+		f1 = exp( f1 );
 	} else {
 		f1 /= x;
 	}
@@ -334,7 +337,7 @@ module.exports = gammaPDerivative;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-12T18:10:23.947Z
+                at 2026-12-01T13:58:02.661Z
             </div>
         <script src="prettify.js"></script>
         <script>
