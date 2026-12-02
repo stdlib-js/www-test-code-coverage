@@ -227,22 +227,24 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">17x</span>
+<span class="cline-any cline-yes">19x</span>
+<span class="cline-any cline-yes">19x</span>
+<span class="cline-any cline-yes">19x</span>
+<span class="cline-any cline-yes">19x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">13x</span>
 <span class="cline-any cline-yes">13x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
@@ -255,21 +257,19 @@
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">17x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">17x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">17x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -308,7 +308,7 @@ var resolveToken = require( '@stdlib/utils/json-pointer/base/resolve-token' );
 // MAIN //
 &nbsp;
 /**
-* Immutably unsets a value at a path in a document using structural sharing.
+* Immutably unsets a value according to a specified document path using structural sharing.
 *
 * @param {(Object|Array)} document - source document
 * @param {Array&lt;string&gt;} tokens - array of reference tokens
@@ -335,45 +335,45 @@ var resolveToken = require( '@stdlib/utils/json-pointer/base/resolve-token' );
 */
 function unset( document, tokens ) {
 	var current;
+	var token;
 	var child;
 	var root;
 	var key;
+	var o;
 	var i;
 &nbsp;
 	if ( tokens.length === 0 ) {
 		throw new Error( 'invalid argument. Cannot unset the root of a document.' );
 	}
-&nbsp;
 	root = copy( document, 1 );
 	current = root;
 &nbsp;
 	// Walk all tokens except the last, cloning each level:
 	for ( i = 0; i &lt; tokens.length - 1; i++ ) {
-		if ( !isSafeToken( tokens[ i ] ) ) {
-			throw new Error( format( 'invalid argument. Token contains an unsafe value. Value: `%s`.', tokens[ i ] ) );
+		token = tokens[ i ];
+		if ( !isSafeToken( token ) ) {
+			throw new Error( format( 'invalid argument. Token contains an unsafe value. Value: `%s`.', token ) );
 		}
-		key = resolveToken( current, tokens[ i ] );
-&nbsp;
-		if ( !isPlainObject( current[ key ] ) &amp;&amp; !isArray( current[ key ] ) ) {
-			throw new TypeError( format( 'invalid argument. Path references a non-traversable value at token `%s`.', tokens[ i ] ) );
+		key = resolveToken( current, token );
+		o = current[ key ];
+		if ( !isPlainObject( o ) &amp;&amp; !isArray( o ) ) {
+			throw new TypeError( format( 'invalid argument. Path references a non-traversable value at token `%s`.', token ) );
 		}
-		child = copy( current[ key ], 1 );
+		child = copy( o, 1 );
 		current[ key ] = child;
 		current = child;
 	}
-&nbsp;
 	// Remove the value at the final token:
-	if ( !isSafeToken( tokens[ tokens.length - 1 ] ) ) {
-		throw new Error( format( 'invalid argument. Token contains an unsafe value. Value: `%s`.', tokens[ tokens.length - 1 ] ) );
+	token = tokens[ tokens.length - 1 ];
+	if ( !isSafeToken( token ) ) {
+		throw new Error( format( 'invalid argument. Token contains an unsafe value. Value: `%s`.', token ) );
 	}
-	key = resolveToken( current, tokens[ tokens.length - 1 ] );
-&nbsp;
+	key = resolveToken( current, token );
 	if ( isArray( current ) ) {
 		current.splice( key, 1 );
 	} else {
 		delete current[ key ];
 	}
-&nbsp;
 	return root;
 }
 &nbsp;
@@ -388,7 +388,7 @@ module.exports = unset;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-02T19:20:07.676Z
+                at 2026-12-02T21:34:41.451Z
             </div>
         <script src="prettify.js"></script>
         <script>
