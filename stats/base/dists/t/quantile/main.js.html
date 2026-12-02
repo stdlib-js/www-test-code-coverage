@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>86/86</span>
+                <span class='fraction'>96/96</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>10/10</span>
+                <span class='fraction'>12/12</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>86/86</span>
+                <span class='fraction'>96/96</span>
             </div>
         
             
@@ -149,7 +149,17 @@
 <a name='L84'></a><a href='#L84'>84</a>
 <a name='L85'></a><a href='#L85'>85</a>
 <a name='L86'></a><a href='#L86'>86</a>
-<a name='L87'></a><a href='#L87'>87</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -214,22 +224,32 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2003x</span>
-<span class="cline-any cline-yes">2010x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2012x</span>
+<span class="cline-any cline-yes">2019x</span>
 <span class="cline-any cline-yes">8x</span>
 <span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2010x</span>
-<span class="cline-any cline-yes">2010x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">2019x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">2002x</span>
+<span class="cline-any cline-yes">2002x</span>
+<span class="cline-any cline-yes">2019x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -261,6 +281,7 @@ var kernelBetaincinv = require( '@stdlib/math/base/special/kernel-betaincinv' );
 var isnan = require( '@stdlib/math/base/assert/is-nan' );
 var sign = require( '@stdlib/math/base/special/signum' );
 var sqrt = require( '@stdlib/math/base/special/sqrt' );
+var tail = require( './tail.js' );
 &nbsp;
 &nbsp;
 // MAIN //
@@ -279,6 +300,10 @@ var sqrt = require( '@stdlib/math/base/special/sqrt' );
 * @example
 * var y = quantile( 0.1, 1.0 );
 * // returns ~-3.078
+*
+* @example
+* var y = quantile( 1.0e-200, 1.0 );
+* // returns ~-3.183e199
 *
 * @example
 * var y = quantile( 0.5, 0.1 );
@@ -303,6 +328,7 @@ var sqrt = require( '@stdlib/math/base/special/sqrt' );
 function quantile( p, v ) {
 	var prob;
 	var xs;
+	var x;
 	if (
 		isnan( v ) ||
 		isnan( p ) ||
@@ -313,6 +339,10 @@ function quantile( p, v ) {
 		return NaN;
 	}
 	prob = ( p &gt; 0.5 ) ? 1.0 - p : p;
+	x = tail( prob, v );
+	if ( x &gt; 0.0 ) {
+		return sign( p - 0.5 ) * x;
+	}
 	xs = kernelBetaincinv( v / 2.0, 0.5, 2.0 * prob, 1.0 - (2.0 * prob) );
 	return sign( p - 0.5 ) * sqrt( v * xs[ 1 ] / xs[ 0 ] );
 }
@@ -328,7 +358,7 @@ module.exports = quantile;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-05T05:23:06.104Z
+                at 2026-12-02T09:57:12.958Z
             </div>
         <script src="prettify.js"></script>
         <script>
