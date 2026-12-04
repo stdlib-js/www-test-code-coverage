@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>95/95</span>
+                <span class='fraction'>102/102</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>10/10</span>
+                <span class='fraction'>12/12</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>95/95</span>
+                <span class='fraction'>102/102</span>
             </div>
         
             
@@ -158,7 +158,14 @@
 <a name='L93'></a><a href='#L93'>93</a>
 <a name='L94'></a><a href='#L94'>94</a>
 <a name='L95'></a><a href='#L95'>95</a>
-<a name='L96'></a><a href='#L96'>96</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -230,24 +237,31 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">3026x</span>
-<span class="cline-any cline-yes">3026x</span>
-<span class="cline-any cline-yes">3026x</span>
-<span class="cline-any cline-yes">3026x</span>
-<span class="cline-any cline-yes">3026x</span>
-<span class="cline-any cline-yes">3026x</span>
-<span class="cline-any cline-yes">3026x</span>
-<span class="cline-any cline-yes">3026x</span>
-<span class="cline-any cline-yes">3026x</span>
-<span class="cline-any cline-yes">3008x</span>
-<span class="cline-any cline-yes">3026x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3011x</span>
+<span class="cline-any cline-yes">3029x</span>
 <span class="cline-any cline-yes">19x</span>
 <span class="cline-any cline-yes">19x</span>
+<span class="cline-any cline-yes">3010x</span>
+<span class="cline-any cline-yes">3010x</span>
+<span class="cline-any cline-yes">3010x</span>
+<span class="cline-any cline-yes">3010x</span>
+<span class="cline-any cline-yes">3010x</span>
+<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3007x</span>
-<span class="cline-any cline-yes">3007x</span>
-<span class="cline-any cline-yes">3007x</span>
-<span class="cline-any cline-yes">3007x</span>
-<span class="cline-any cline-yes">3026x</span>
+<span class="cline-any cline-yes">3029x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -277,6 +291,8 @@
 &nbsp;
 var kernelBetaincinv = require( '@stdlib/math/base/special/kernel-betaincinv' );
 var isnan = require( '@stdlib/math/base/assert/is-nan' );
+var FLOAT64_SMALLEST_NORMAL = require( '@stdlib/constants/float64/smallest-normal' );
+var PINF = require( '@stdlib/constants/float64/pinf' );
 &nbsp;
 &nbsp;
 // MAIN //
@@ -341,6 +357,11 @@ function quantile( p, alpha, beta ) {
 &nbsp;
 	// Use both `x` and `1-x` as returned by the incomplete beta inverse, as computing `1-x` by subtraction loses all precision when `x` is close to `1`:
 	out = kernelBetaincinv( alpha, beta, p, 1.0 - p );
+&nbsp;
+	// If `1-x` is below the smallest normal double, the quantile exceeds about `4.5e307`, and the incomplete beta inverse does not resolve `1-x` in this range (its search stops at the smallest normal double), so we return `+infinity`, as `x / (1-x)` would previously:
+	if ( out[ 1 ] &lt; FLOAT64_SMALLEST_NORMAL ) {
+		return PINF;
+	}
 	return out[ 0 ] / out[ 1 ];
 }
 &nbsp;
@@ -355,7 +376,7 @@ module.exports = quantile;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-04T12:51:19.473Z
+                at 2026-12-04T15:01:00.500Z
             </div>
         <script src="prettify.js"></script>
         <script>
