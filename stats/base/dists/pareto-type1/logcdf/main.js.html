@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>116/116</span>
+                <span class='fraction'>111/111</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>116/116</span>
+                <span class='fraction'>111/111</span>
             </div>
         
             
@@ -174,12 +174,7 @@
 <a name='L109'></a><a href='#L109'>109</a>
 <a name='L110'></a><a href='#L110'>110</a>
 <a name='L111'></a><a href='#L111'>111</a>
-<a name='L112'></a><a href='#L112'>112</a>
-<a name='L113'></a><a href='#L113'>113</a>
-<a name='L114'></a><a href='#L114'>114</a>
-<a name='L115'></a><a href='#L115'>115</a>
-<a name='L116'></a><a href='#L116'>116</a>
-<a name='L117'></a><a href='#L117'>117</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L112'></a><a href='#L112'>112</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -261,35 +256,30 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">3017x</span>
-<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3036x</span>
+<span class="cline-any cline-yes">3036x</span>
+<span class="cline-any cline-yes">3036x</span>
+<span class="cline-any cline-yes">3036x</span>
+<span class="cline-any cline-yes">3036x</span>
+<span class="cline-any cline-yes">3036x</span>
+<span class="cline-any cline-yes">3036x</span>
+<span class="cline-any cline-yes">3036x</span>
+<span class="cline-any cline-yes">3024x</span>
+<span class="cline-any cline-yes">3036x</span>
 <span class="cline-any cline-yes">17x</span>
 <span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3009x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">294x</span>
-<span class="cline-any cline-yes">294x</span>
-<span class="cline-any cline-yes">294x</span>
-<span class="cline-any cline-yes">2715x</span>
-<span class="cline-any cline-yes">3029x</span>
-<span class="cline-any cline-yes">2713x</span>
-<span class="cline-any cline-yes">2713x</span>
-<span class="cline-any cline-yes">2713x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">3029x</span>
+<span class="cline-any cline-yes">3036x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">3014x</span>
+<span class="cline-any cline-yes">3014x</span>
+<span class="cline-any cline-yes">3036x</span>
+<span class="cline-any cline-yes">1142x</span>
+<span class="cline-any cline-yes">1142x</span>
+<span class="cline-any cline-yes">1142x</span>
+<span class="cline-any cline-yes">1872x</span>
+<span class="cline-any cline-yes">1872x</span>
+<span class="cline-any cline-yes">3036x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -318,11 +308,9 @@
 // MODULES //
 &nbsp;
 var isnan = require( '@stdlib/math/base/assert/is-nan' );
+var log1mexp = require( '@stdlib/math/base/special/log1mexp' );
 var log1p = require( '@stdlib/math/base/special/log1p' );
-var expm1 = require( '@stdlib/math/base/special/expm1' );
 var pow = require( '@stdlib/math/base/special/pow' );
-var exp = require( '@stdlib/math/base/special/exp' );
-var ln = require( '@stdlib/math/base/special/ln' );
 var LN2 = require( '@stdlib/constants/float64/ln-two' );
 var FLOAT64_SMALLEST_NORMAL = require( '@stdlib/constants/float64/smallest-normal' );
 var NINF = require( '@stdlib/constants/float64/ninf' );
@@ -391,20 +379,17 @@ function logcdf( x, alpha, beta ) {
 	) {
 		return NaN;
 	}
-	if ( x &lt; beta ) {
+	if ( x &lt;= beta ) {
 		return NINF;
 	}
 	t = alpha * lnRatio( x, beta );
-	if ( t &lt;= LN2 ) {
-		// When `(beta/x)^alpha = exp(-t)` is close to `1`, evaluate `ln( 1 - exp(-t) )` without cancellation:
-		return ln( -expm1( -t ) );
-	}
 	r = beta / x;
-	if ( r &gt;= FLOAT64_SMALLEST_NORMAL ) {
-		// As `(beta/x)^alpha &lt; 0.5`, there is no cancellation, and `pow` avoids amplifying the rounding error of `t`, which is significant for large `t`:
+	if ( t &gt; LN2 &amp;&amp; r &lt;= 0.5 &amp;&amp; r &gt;= FLOAT64_SMALLEST_NORMAL ) {
+		// As `(beta/x)^alpha &lt; 0.5`, there is no cancellation. For `x &gt;= 2*beta`, `pow` is more accurate than `exp(-t)`, as the rounding error of `beta/x` is amplified by `alpha`, while that of `t` is amplified by `t = alpha*ln(x/beta) &gt;= alpha*ln(2)`:
 		return log1p( -pow( r, alpha ) );
 	}
-	return log1p( -exp( -t ) );
+	// Evaluate `ln( 1 - exp(-t) )` without cancellation:
+	return log1mexp( t );
 }
 &nbsp;
 &nbsp;
@@ -418,7 +403,7 @@ module.exports = logcdf;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-04T13:50:01.641Z
+                at 2026-12-04T14:56:31.099Z
             </div>
         <script src="prettify.js"></script>
         <script>
