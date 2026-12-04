@@ -3,15 +3,15 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for base/gnannsumkbn/lib/ndarray.js</title>
+    <title>Code coverage report for gnannsumkbn/lib/ndarray.js</title>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="../../../prettify.css" />
-    <link rel="stylesheet" href="../../../base.css" />
-    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style type='text/css'>
         .coverage-summary .sorter {
-            background-image: url(../../../sort-arrow-sprite.png);
+            background-image: url(../../sort-arrow-sprite.png);
         }
     </style>
 </head>
@@ -19,13 +19,13 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../../index.html">All files</a> / <a href="index.html">base/gnannsumkbn/lib</a> ndarray.js</h1>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">gnannsumkbn/lib</a> ndarray.js</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">53.44% </span>
+                <span class="strong">54.16% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>62/116</span>
+                <span class='fraction'>65/120</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">53.44% </span>
+                <span class="strong">54.16% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>62/116</span>
+                <span class='fraction'>65/120</span>
             </div>
         
             
@@ -179,7 +179,11 @@
 <a name='L114'></a><a href='#L114'>114</a>
 <a name='L115'></a><a href='#L115'>115</a>
 <a name='L116'></a><a href='#L116'>116</a>
-<a name='L117'></a><a href='#L117'>117</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -236,6 +240,10 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -340,71 +348,75 @@ var accessors = require( './accessors.js' );
 * @param {NumericArray} x - input array
 * @param {integer} strideX - stride length for `x`
 * @param {NonNegativeInteger} offsetX - starting index for `x`
-* @param {NumericArray} out - output array
-* @param {integer} strideOut - stride length for `out`
-* @param {NonNegativeInteger} offsetOut - starting index for `out`
-* @returns {NumericArray} output array
+* @param {NumericArray} sum - array containing an element which is overwritten by the sum
+* @param {NonNegativeInteger} offsetSum - index of the element in `sum`
+* @param {NumericArray} count - array containing an element which is overwritten by the number of non-NaN elements
+* @param {NonNegativeInteger} offsetCount - index of the element in `count`
+* @returns {void}
 *
 * @example
 * var x = [ 2.0, 1.0, 2.0, -2.0, -2.0, 2.0, 3.0, 4.0, NaN, NaN ];
-* var out = [ 0.0, 0 ];
+* var sum = [ 0.0 ];
+* var count = [ 0 ];
 *
-* var v = gnannsumkbn( 5, x, 2, 1, out, 1, 0 );
-* // returns [ 5.0, 4 ]
+* gnannsumkbn( 5, x, 2, 1, sum, 0, count, 0 );
+* // sum =&gt; [ 5.0 ]
+* // count =&gt; [ 4 ]
 */
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >function gnannsumkbn( N, x, strideX, offsetX, out, strideOut, offsetOut ) {</span></span>
-<span class="cstat-no" title="statement not covered" >	var sum;</span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >function gnannsumkbn( N, x, strideX, offsetX, sum, offsetSum, count, offsetCount ) { // eslint-disable-line max-len</span></span>
 <span class="cstat-no" title="statement not covered" >	var ix;</span>
 <span class="cstat-no" title="statement not covered" >	var ox;</span>
-<span class="cstat-no" title="statement not covered" >	var oo;</span>
+<span class="cstat-no" title="statement not covered" >	var os;</span>
+<span class="cstat-no" title="statement not covered" >	var oc;</span>
+<span class="cstat-no" title="statement not covered" >	var s;</span>
 <span class="cstat-no" title="statement not covered" >	var v;</span>
 <span class="cstat-no" title="statement not covered" >	var t;</span>
 <span class="cstat-no" title="statement not covered" >	var c;</span>
 <span class="cstat-no" title="statement not covered" >	var n;</span>
 <span class="cstat-no" title="statement not covered" >	var i;</span>
 <span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >	sum = 0.0;</span>
+<span class="cstat-no" title="statement not covered" >	s = 0.0;</span>
 <span class="cstat-no" title="statement not covered" >	if ( N &lt;= 0 ) {</span>
-<span class="cstat-no" title="statement not covered" >		out[ offsetOut ] = sum;</span>
-<span class="cstat-no" title="statement not covered" >		out[ offsetOut+strideOut ] = 0;</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		sum[ offsetSum ] = s;</span>
+<span class="cstat-no" title="statement not covered" >		count[ offsetCount ] = 0;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	ox = arraylike2object( x );</span>
-<span class="cstat-no" title="statement not covered" >	oo = arraylike2object( out );</span>
-<span class="cstat-no" title="statement not covered" >	if ( ox.accessorProtocol || oo.accessorProtocol ) {</span>
-<span class="cstat-no" title="statement not covered" >		accessors( N, ox, strideX, offsetX, oo, strideOut, offsetOut );</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >	os = arraylike2object( sum );</span>
+<span class="cstat-no" title="statement not covered" >	oc = arraylike2object( count );</span>
+<span class="cstat-no" title="statement not covered" >	if ( ox.accessorProtocol || os.accessorProtocol || oc.accessorProtocol ) {</span>
+<span class="cstat-no" title="statement not covered" >		accessors( N, ox, strideX, offsetX, os, offsetSum, oc, offsetCount );</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	ix = offsetX;</span>
 <span class="cstat-no" title="statement not covered" >	if ( strideX === 0 ) {</span>
 <span class="cstat-no" title="statement not covered" >		if ( isnan( x[ ix ] ) ) {</span>
-<span class="cstat-no" title="statement not covered" >			out[ offsetOut ] = sum;</span>
-<span class="cstat-no" title="statement not covered" >			out[ offsetOut+strideOut ] = 0;</span>
-<span class="cstat-no" title="statement not covered" >			return out;</span>
+<span class="cstat-no" title="statement not covered" >			sum[ offsetSum ] = s;</span>
+<span class="cstat-no" title="statement not covered" >			count[ offsetCount ] = 0;</span>
+<span class="cstat-no" title="statement not covered" >			return;</span>
 <span class="cstat-no" title="statement not covered" >		}</span>
-<span class="cstat-no" title="statement not covered" >		out[ offsetOut ] = x[ ix ] * N;</span>
-<span class="cstat-no" title="statement not covered" >		out[ offsetOut+strideOut ] = N;</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		sum[ offsetSum ] = x[ ix ] * N;</span>
+<span class="cstat-no" title="statement not covered" >		count[ offsetCount ] = N;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	c = 0.0;</span>
 <span class="cstat-no" title="statement not covered" >	n = 0;</span>
 <span class="cstat-no" title="statement not covered" >	for ( i = 0; i &lt; N; i++ ) {</span>
 <span class="cstat-no" title="statement not covered" >		v = x[ ix ];</span>
 <span class="cstat-no" title="statement not covered" >		if ( isnan( v ) === false ) {</span>
-<span class="cstat-no" title="statement not covered" >			t = sum + v;</span>
-<span class="cstat-no" title="statement not covered" >			if ( abs( sum ) &gt;= abs( v ) ) {</span>
-<span class="cstat-no" title="statement not covered" >				c += (sum-t) + v;</span>
+<span class="cstat-no" title="statement not covered" >			t = s + v;</span>
+<span class="cstat-no" title="statement not covered" >			if ( abs( s ) &gt;= abs( v ) ) {</span>
+<span class="cstat-no" title="statement not covered" >				c += (s-t) + v;</span>
 <span class="cstat-no" title="statement not covered" >			} else {</span>
-<span class="cstat-no" title="statement not covered" >				c += (v-t) + sum;</span>
+<span class="cstat-no" title="statement not covered" >				c += (v-t) + s;</span>
 <span class="cstat-no" title="statement not covered" >			}</span>
-<span class="cstat-no" title="statement not covered" >			sum = t;</span>
+<span class="cstat-no" title="statement not covered" >			s = t;</span>
 <span class="cstat-no" title="statement not covered" >			n += 1;</span>
 <span class="cstat-no" title="statement not covered" >		}</span>
 <span class="cstat-no" title="statement not covered" >		ix += strideX;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
-<span class="cstat-no" title="statement not covered" >	out[ offsetOut ] = sum + c;</span>
-<span class="cstat-no" title="statement not covered" >	out[ offsetOut+strideOut ] = n;</span>
-<span class="cstat-no" title="statement not covered" >	return out;</span>
+<span class="cstat-no" title="statement not covered" >	sum[ offsetSum ] = s + c;</span>
+<span class="cstat-no" title="statement not covered" >	count[ offsetCount ] = n;</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 &nbsp;
 &nbsp;
@@ -418,16 +430,16 @@ module.exports = gnannsumkbn;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-30T03:05:05.847Z
+                at 2026-12-04T01:22:34.892Z
             </div>
-        <script src="../../../prettify.js"></script>
+        <script src="../../prettify.js"></script>
         <script>
             window.onload = function () {
                 prettyPrint();
             };
         </script>
-        <script src="../../../sorter.js"></script>
-        <script src="../../../block-navigation.js"></script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
     </body>
 </html>
     
