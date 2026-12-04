@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">57.24% </span>
+                <span class="strong">54.01% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>79/138</span>
+                <span class='fraction'>74/137</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">57.24% </span>
+                <span class="strong">54.01% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>79/138</span>
+                <span class='fraction'>74/137</span>
             </div>
         
             
@@ -200,8 +200,7 @@
 <a name='L135'></a><a href='#L135'>135</a>
 <a name='L136'></a><a href='#L136'>136</a>
 <a name='L137'></a><a href='#L137'>137</a>
-<a name='L138'></a><a href='#L138'>138</a>
-<a name='L139'></a><a href='#L139'>139</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L138'></a><a href='#L138'>138</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -270,11 +269,10 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -377,11 +375,6 @@ var normalCDF = normal( 0.0, 1.0 );
 var SQRT_HALF = sqrt( 2.0 ) / 2.0;
 &nbsp;
 &nbsp;
-// VARIABLES //
-&nbsp;
-var normalCDF = normal( 0.0, 1.0 );
-&nbsp;
-&nbsp;
 // MAIN //
 &nbsp;
 /**
@@ -414,11 +407,11 @@ var normalCDF = normal( 0.0, 1.0 );
 * // returns 0.0
 */
 <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >function factory( a, b, mu, sigma ) {</span></span>
-<span class="cstat-no" title="statement not covered" >	var A;</span>
-<span class="cstat-no" title="statement not covered" >	var C;</span>
+<span class="cstat-no" title="statement not covered" >	var EXPTA;</span>
 <span class="cstat-no" title="statement not covered" >	var TA;</span>
 <span class="cstat-no" title="statement not covered" >	var TB;</span>
-<span class="cstat-no" title="statement not covered" >	var EXPTA;</span>
+<span class="cstat-no" title="statement not covered" >	var A;</span>
+<span class="cstat-no" title="statement not covered" >	var C;</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >	if (</span>
 <span class="cstat-no" title="statement not covered" >		isnan( a ) ||</span>
@@ -435,14 +428,14 @@ var normalCDF = normal( 0.0, 1.0 );
 <span class="cstat-no" title="statement not covered" >		// Both endpoints lie in the upper tail:</span>
 <span class="cstat-no" title="statement not covered" >		TA = ( a - mu ) / sigma;</span>
 <span class="cstat-no" title="statement not covered" >		TB = ( b - mu ) / sigma;</span>
-<span class="cstat-no" title="statement not covered" >		EXPTA = exp( 0.5 * ( TA*TA - TB*TB ) );</span>
+<span class="cstat-no" title="statement not covered" >		EXPTA = exp( 0.5 * ( ( TA*TA ) - ( TB*TB ) ) );</span>
 <span class="cstat-no" title="statement not covered" >	} else if ( b &lt;= mu ) {</span>
 <span class="cstat-no" title="statement not covered" >		// Both endpoints lie in the lower tail (mirror the upper tail):</span>
 <span class="cstat-no" title="statement not covered" >		TA = ( mu - b ) / sigma;</span>
 <span class="cstat-no" title="statement not covered" >		TB = ( mu - a ) / sigma;</span>
-<span class="cstat-no" title="statement not covered" >		EXPTA = exp( 0.5 * ( TA*TA - TB*TB ) );</span>
+<span class="cstat-no" title="statement not covered" >		EXPTA = exp( 0.5 * ( ( TA*TA ) - ( TB*TB ) ) );</span>
 <span class="cstat-no" title="statement not covered" >	} else {</span>
-<span class="cstat-no" title="statement not covered" >		C = normalCDF( (b-mu)/sigma ) - normalCDF( (a-mu)/sigma );</span>
+<span class="cstat-no" title="statement not covered" >		C = normalCDF( ( b-mu ) / sigma ) - normalCDF( ( a-mu ) / sigma );</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	return pdf;</span>
 <span class="cstat-no" title="statement not covered" ></span>
@@ -454,6 +447,8 @@ var normalCDF = normal( 0.0, 1.0 );
 <span class="cstat-no" title="statement not covered" >	* @returns {number} evaluated PDF</span>
 <span class="cstat-no" title="statement not covered" >	*/</span>
 <span class="cstat-no" title="statement not covered" >	function pdf( x ) {</span>
+<span class="cstat-no" title="statement not covered" >		var den;</span>
+<span class="cstat-no" title="statement not covered" >		var z2;</span>
 <span class="cstat-no" title="statement not covered" >		var z;</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >		if ( isnan( x ) ) {</span>
@@ -469,7 +464,9 @@ var normalCDF = normal( 0.0, 1.0 );
 <span class="cstat-no" title="statement not covered" >		} else {</span>
 <span class="cstat-no" title="statement not covered" >			return A * exp( -0.5 * abs2( ( x - mu ) / sigma ) ) / C;</span>
 <span class="cstat-no" title="statement not covered" >		}</span>
-<span class="cstat-no" title="statement not covered" >		return A * exp( 0.5 * ( TA*TA - z*z ) ) / ( 0.5 * ( erfcx( SQRT_HALF * TA ) - erfcx( SQRT_HALF * TB ) * EXPTA ) );</span>
+<span class="cstat-no" title="statement not covered" >		z2 = 0.5 * ( ( TA*TA ) - ( z*z ) );</span>
+<span class="cstat-no" title="statement not covered" >		den = 0.5 * ( erfcx( SQRT_HALF * TA ) - ( erfcx( SQRT_HALF * TB ) * EXPTA ) );</span>
+<span class="cstat-no" title="statement not covered" >		return ( A * exp( z2 ) ) / den;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 &nbsp;
@@ -484,7 +481,7 @@ module.exports = factory;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-04T16:12:12.744Z
+                at 2026-12-04T16:18:51.538Z
             </div>
         <script src="prettify.js"></script>
         <script>
