@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for index.js</title>
+    <title>Code coverage report for main.js</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="prettify.css" />
     <link rel="stylesheet" href="base.css" />
@@ -19,13 +19,13 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="index.html">All files</a> index.js</h1>
+        <h1><a href="index.html">All files</a> main.js</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>100/100</span>
+                <span class='fraction'>109/109</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>100/100</span>
+                <span class='fraction'>109/109</span>
             </div>
         
             
@@ -163,7 +163,25 @@
 <a name='L98'></a><a href='#L98'>98</a>
 <a name='L99'></a><a href='#L99'>99</a>
 <a name='L100'></a><a href='#L100'>100</a>
-<a name='L101'></a><a href='#L101'>101</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -283,86 +301,95 @@
 &nbsp;
 'use strict';
 &nbsp;
+// MODULES //
+&nbsp;
+var factory = require( '@stdlib/ndarray/vector/ctor' ).factory;
+&nbsp;
+&nbsp;
+// MAIN //
+&nbsp;
 /**
-* Create a signed 8-bit integer vector (i.e., a one-dimensional ndarray).
+* Returns a boolean vector (i.e., a one-dimensional ndarray).
 *
-* @module @stdlib/ndarray/vector/int8
+* @name BooleanVector
+* @type {Function}
+* @param {(NonNegativeInteger|Collection|ArrayBuffer|Iterable)} [arg] - length, typed array, array-like object, buffer, or iterable
+* @param {NonNegativeInteger} [byteOffset=0] - byte offset
+* @param {NonNegativeInteger} [length] - view length
+* @param {Options} [options] - function options
+* @param {boolean} [options.readonly=false] - boolean indicating whether to return a read-only vector
+* @param {string} [options.mode='throw'] - specifies how to handle indices which exceed vector dimensions
+* @param {string} [options.order='row-major'] - memory layout (either row-major or column-major)
+* @throws {TypeError} first argument must be either a length, typed array, array-like object, buffer, iterable, or options object
+* @throws {TypeError} must provide valid options
+* @returns {ndarray} one-dimensional ndarray
 *
 * @example
 * var numel = require( '@stdlib/ndarray/numel' );
-* var Int8Vector = require( '@stdlib/ndarray/vector/int8' );
 *
-* var v = new Int8Vector();
+* var arr = new BooleanVector();
 * // returns &lt;ndarray&gt;
 *
-* var len = numel( v );
+* var len = numel( arr );
 * // returns 0
 *
 * @example
 * var numel = require( '@stdlib/ndarray/numel' );
-* var Int8Vector = require( '@stdlib/ndarray/vector/int8' );
 *
-* var v = new Int8Vector( 2 );
+* var arr = new BooleanVector( 2 );
 * // returns &lt;ndarray&gt;
 *
-* var len = numel( v );
+* var len = numel( arr );
 * // returns 2
 *
 * @example
 * var numel = require( '@stdlib/ndarray/numel' );
-* var Int8Vector = require( '@stdlib/ndarray/vector/int8' );
 *
-* var v = new Int8Vector( [ 1, 2 ] );
+* var arr = new BooleanVector( [ true, false ] );
 * // returns &lt;ndarray&gt;
 *
-* var len = numel( v );
+* var len = numel( arr );
 * // returns 2
 *
 * @example
+* var numel = require( '@stdlib/ndarray/numel' );
 * var ArrayBuffer = require( '@stdlib/array/buffer' );
-* var numel = require( '@stdlib/ndarray/numel' );
-* var Int8Vector = require( '@stdlib/ndarray/vector/int8' );
 *
 * var buf = new ArrayBuffer( 32 );
-* var v = new Int8Vector( buf );
+* var arr = new BooleanVector( buf );
 * // returns &lt;ndarray&gt;
 *
-* var len = numel( v );
+* var len = numel( arr );
 * // returns 32
 *
 * @example
-* var ArrayBuffer = require( '@stdlib/array/buffer' );
 * var numel = require( '@stdlib/ndarray/numel' );
-* var Int8Vector = require( '@stdlib/ndarray/vector/int8' );
+* var ArrayBuffer = require( '@stdlib/array/buffer' );
 *
 * var buf = new ArrayBuffer( 32 );
-* var v = new Int8Vector( buf, 16 );
+* var arr = new BooleanVector( buf, 16 );
 * // returns &lt;ndarray&gt;
 *
-* var len = numel( v );
+* var len = numel( arr );
 * // returns 16
 *
 * @example
-* var ArrayBuffer = require( '@stdlib/array/buffer' );
 * var numel = require( '@stdlib/ndarray/numel' );
-* var Int8Vector = require( '@stdlib/ndarray/vector/int8' );
+* var ArrayBuffer = require( '@stdlib/array/buffer' );
 *
 * var buf = new ArrayBuffer( 64 );
-* var v = new Int8Vector( buf, 16, 2 );
+* var arr = new BooleanVector( buf, 16, 2 );
 * // returns &lt;ndarray&gt;
 *
-* var len = numel( v );
+* var len = numel( arr );
 * // returns 2
 */
-&nbsp;
-// MODULES //
-&nbsp;
-var main = require( './main.js' );
+var BooleanVector = factory( 'bool' );
 &nbsp;
 &nbsp;
 // EXPORTS //
 &nbsp;
-module.exports = main;
+module.exports = BooleanVector;
 &nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -370,7 +397,7 @@ module.exports = main;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-03T02:07:55.415Z
+                at 2026-12-04T02:04:58.299Z
             </div>
         <script src="prettify.js"></script>
         <script>
