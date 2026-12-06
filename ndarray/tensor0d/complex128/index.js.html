@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for main.js</title>
+    <title>Code coverage report for index.js</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="prettify.css" />
     <link rel="stylesheet" href="base.css" />
@@ -19,13 +19,13 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="index.html">All files</a> main.js</h1>
+        <h1><a href="index.html">All files</a> index.js</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>70/70</span>
+                <span class='fraction'>75/75</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>70/70</span>
+                <span class='fraction'>75/75</span>
             </div>
         
             
@@ -133,7 +133,17 @@
 <a name='L68'></a><a href='#L68'>68</a>
 <a name='L69'></a><a href='#L69'>69</a>
 <a name='L70'></a><a href='#L70'>70</a>
-<a name='L71'></a><a href='#L71'>71</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -223,56 +233,61 @@
 &nbsp;
 'use strict';
 &nbsp;
+/**
+* Create a double-precision complex floating-point zero-dimensional ndarray.
+*
+* @module @stdlib/ndarray/tensor0d/complex128
+*
+* @example
+* var Complex128Tensor0D = require( '@stdlib/ndarray/tensor0d/complex128' );
+*
+* var arr = new Complex128Tensor0D();
+* // returns &lt;ndarray&gt;[ &lt;Complex128&gt;[ 0.0, 0.0 ] ]
+*
+* @example
+* var Complex128Tensor0D = require( '@stdlib/ndarray/tensor0d/complex128' );
+*
+* var arr = new Complex128Tensor0D( 1.0 );
+* // returns &lt;ndarray&gt;[ &lt;Complex128&gt;[ 1.0, 0.0 ] ]
+*
+* @example
+* var Complex128Tensor0D = require( '@stdlib/ndarray/tensor0d/complex128' );
+*
+* var arr = new Complex128Tensor0D( 1.0, 2.0 );
+* // returns &lt;ndarray&gt;[ &lt;Complex128&gt;[ 1.0, 2.0 ] ]
+*
+* @example
+* var Complex128 = require( '@stdlib/complex/float64/ctor' );
+* var Complex128Tensor0D = require( '@stdlib/ndarray/tensor0d/complex128' );
+*
+* var arr = new Complex128Tensor0D( new Complex128( 3.0, 4.0 ) );
+* // returns &lt;ndarray&gt;[ &lt;Complex128&gt;[ 3.0, 4.0 ] ]
+*
+* @example
+* var ArrayBuffer = require( '@stdlib/array/buffer' );
+* var Complex128Tensor0D = require( '@stdlib/ndarray/tensor0d/complex128' );
+*
+* var buf = new ArrayBuffer( 16 );
+* var arr = new Complex128Tensor0D( buf );
+* // returns &lt;ndarray&gt;[ &lt;Complex128&gt;[ 0.0, 0.0 ] ]
+*
+* @example
+* var ArrayBuffer = require( '@stdlib/array/buffer' );
+* var Complex128Tensor0D = require( '@stdlib/ndarray/tensor0d/complex128' );
+*
+* var buf = new ArrayBuffer( 32 );
+* var arr = new Complex128Tensor0D( buf, 16 );
+* // returns &lt;ndarray&gt;[ &lt;Complex128&gt;[ 0.0, 0.0 ] ]
+*/
+&nbsp;
 // MODULES //
 &nbsp;
-var isNumber = require( '@stdlib/assert/is-number' ).isPrimitive;
-var factory = require( '@stdlib/ndarray/tensor0d/ctor-factory' );
-&nbsp;
-&nbsp;
-// MAIN //
-&nbsp;
-/**
-* Returns a 32-bit unsigned integer zero-dimensional ndarray.
-*
-* @name Uint32Tensor0D
-* @type {Function}
-* @param {(number|ArrayBuffer)} [value] - scalar or buffer
-* @param {NonNegativeInteger} [byteOffset=0] - byte offset
-* @param {Options} [options] - function options
-* @param {boolean} [options.readonly=false] - boolean indicating whether to return a read-only ndarray
-* @param {string} [options.order='row-major'] - memory layout (either row-major or column-major)
-* @throws {TypeError} first argument must be either a number, buffer, or options object
-* @throws {TypeError} must provide valid options
-* @returns {ndarray} zero-dimensional ndarray
-*
-* @example
-* var arr = new Uint32Tensor0D();
-* // returns &lt;ndarray&gt;[ 0 ]
-*
-* @example
-* var arr = new Uint32Tensor0D( 1 );
-* // returns &lt;ndarray&gt;[ 1 ]
-*
-* @example
-* var ArrayBuffer = require( '@stdlib/array/buffer' );
-*
-* var buf = new ArrayBuffer( 4 );
-* var arr = new Uint32Tensor0D( buf );
-* // returns &lt;ndarray&gt;[ 0 ]
-*
-* @example
-* var ArrayBuffer = require( '@stdlib/array/buffer' );
-*
-* var buf = new ArrayBuffer( 12 );
-* var arr = new Uint32Tensor0D( buf, 8 );
-* // returns &lt;ndarray&gt;[ 0 ]
-*/
-var Uint32Tensor0D = factory( 'uint32', 0, isNumber );
+var main = require( './main.js' );
 &nbsp;
 &nbsp;
 // EXPORTS //
 &nbsp;
-module.exports = Uint32Tensor0D;
+module.exports = main;
 &nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -280,7 +295,7 @@ module.exports = Uint32Tensor0D;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-04T02:04:56.833Z
+                at 2026-12-06T02:04:03.060Z
             </div>
         <script src="prettify.js"></script>
         <script>

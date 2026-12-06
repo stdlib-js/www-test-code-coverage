@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for index.js</title>
+    <title>Code coverage report for main.js</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="prettify.css" />
     <link rel="stylesheet" href="base.css" />
@@ -19,13 +19,13 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="index.html">All files</a> index.js</h1>
+        <h1><a href="index.html">All files</a> main.js</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>62/62</span>
+                <span class='fraction'>70/70</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>62/62</span>
+                <span class='fraction'>70/70</span>
             </div>
         
             
@@ -125,7 +125,23 @@
 <a name='L60'></a><a href='#L60'>60</a>
 <a name='L61'></a><a href='#L61'>61</a>
 <a name='L62'></a><a href='#L62'>62</a>
-<a name='L63'></a><a href='#L63'>63</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -207,48 +223,56 @@
 &nbsp;
 'use strict';
 &nbsp;
-/**
-* Create an 8-bit signed integer zero-dimensional ndarray.
-*
-* @module @stdlib/ndarray/tensor0d/int8
-*
-* @example
-* var Int8Tensor0D = require( '@stdlib/ndarray/tensor0d/int8' );
-*
-* var v = new Int8Tensor0D();
-* // returns &lt;ndarray&gt;[ 0 ]
-*
-* @example
-* var Int8Tensor0D = require( '@stdlib/ndarray/tensor0d/int8' );
-*
-* var v = new Int8Tensor0D( 2 );
-* // returns &lt;ndarray&gt;[ 2 ]
-*
-* @example
-* var ArrayBuffer = require( '@stdlib/array/buffer' );
-* var Int8Tensor0D = require( '@stdlib/ndarray/tensor0d/int8' );
-*
-* var buf = new ArrayBuffer( 32 );
-* var v = new Int8Tensor0D( buf );
-* // returns &lt;ndarray&gt;[ 0 ]
-*
-* @example
-* var ArrayBuffer = require( '@stdlib/array/buffer' );
-* var Int8Tensor0D = require( '@stdlib/ndarray/tensor0d/int8' );
-*
-* var buf = new ArrayBuffer( 32 );
-* var v = new Int8Tensor0D( buf, 16 );
-* // returns &lt;ndarray&gt;[ 0 ]
-*/
-&nbsp;
 // MODULES //
 &nbsp;
-var main = require( './main.js' );
+var isNumber = require( '@stdlib/assert/is-number' ).isPrimitive;
+var factory = require( '@stdlib/ndarray/tensor0d/ctor-factory' );
+&nbsp;
+&nbsp;
+// MAIN //
+&nbsp;
+/**
+* Returns a 16-bit signed integer zero-dimensional ndarray.
+*
+* @name Int16Tensor0D
+* @type {Function}
+* @param {(number|ArrayBuffer)} [value] - scalar or buffer
+* @param {NonNegativeInteger} [byteOffset=0] - byte offset
+* @param {Options} [options] - function options
+* @param {boolean} [options.readonly=false] - boolean indicating whether to return a read-only ndarray
+* @param {string} [options.order='row-major'] - memory layout (either row-major or column-major)
+* @throws {TypeError} first argument must be either a number, buffer, or options object
+* @throws {TypeError} must provide valid options
+* @returns {ndarray} zero-dimensional ndarray
+*
+* @example
+* var arr = new Int16Tensor0D();
+* // returns &lt;ndarray&gt;[ 0 ]
+*
+* @example
+* var arr = new Int16Tensor0D( 1 );
+* // returns &lt;ndarray&gt;[ 1 ]
+*
+* @example
+* var ArrayBuffer = require( '@stdlib/array/buffer' );
+*
+* var buf = new ArrayBuffer( 2 );
+* var arr = new Int16Tensor0D( buf );
+* // returns &lt;ndarray&gt;[ 0 ]
+*
+* @example
+* var ArrayBuffer = require( '@stdlib/array/buffer' );
+*
+* var buf = new ArrayBuffer( 10 );
+* var arr = new Int16Tensor0D( buf, 8 );
+* // returns &lt;ndarray&gt;[ 0 ]
+*/
+var Int16Tensor0D = factory( 'int16', 0, isNumber );
 &nbsp;
 &nbsp;
 // EXPORTS //
 &nbsp;
-module.exports = main;
+module.exports = Int16Tensor0D;
 &nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -256,7 +280,7 @@ module.exports = main;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-04T02:04:55.354Z
+                at 2026-12-06T02:04:04.479Z
             </div>
         <script src="prettify.js"></script>
         <script>
