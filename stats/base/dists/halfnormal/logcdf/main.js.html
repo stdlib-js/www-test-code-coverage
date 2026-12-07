@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">98.29% </span>
+                <span class="strong">98.33% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>115/117</span>
+                <span class='fraction'>118/120</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">98.29% </span>
+                <span class="strong">98.33% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>115/117</span>
+                <span class='fraction'>118/120</span>
             </div>
         
             
@@ -180,7 +180,10 @@
 <a name='L115'></a><a href='#L115'>115</a>
 <a name='L116'></a><a href='#L116'>116</a>
 <a name='L117'></a><a href='#L117'>117</a>
-<a name='L118'></a><a href='#L118'>118</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -262,36 +265,39 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">16x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-yes">19x</span>
+<span class="cline-any cline-yes">21x</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">16x</span>
+<span class="cline-any cline-yes">21x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">16x</span>
+<span class="cline-any cline-yes">21x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">16x</span>
+<span class="cline-any cline-yes">21x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">21x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">21x</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">16x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">21x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -324,6 +330,7 @@ var erf = require( '@stdlib/math/base/special/erf' );
 var erfc = require( '@stdlib/math/base/special/erfc' );
 var ln = require( '@stdlib/math/base/special/ln' );
 var log1p = require( '@stdlib/math/base/special/log1p' );
+var HALF_LN2 = require( '@stdlib/constants/float64/half-ln-two' );
 var LN2 = require( '@stdlib/constants/float64/ln-two' );
 var LNPI = require( '@stdlib/constants/float64/ln-pi' );
 var NINF = require( '@stdlib/constants/float64/ninf' );
@@ -380,6 +387,7 @@ var LN_TWO_OVER_SQRT_PI = LN2 - ( 0.5 * LNPI );
 * // returns NaN
 */
 function logcdf( x, sigma ) {
+	var u;
 	var z;
 	if (
 		isnan( x ) ||
@@ -397,13 +405,14 @@ function logcdf( x, sigma ) {
 		}
 		return 0.0;
 	}
-	z = x / ( sigma * SQRT2 );
-	if ( z === 0.0 ) <span class="branch-0 cbranch-no" title="branch not covered" >{</span>
+	if ( sigma === PINF ) <span class="branch-0 cbranch-no" title="branch not covered" >{</span>
 <span class="cstat-no" title="statement not covered" >		return NINF;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
-	if ( z &lt; 1.0e-8 ) {
-		return LN_TWO_OVER_SQRT_PI + ln( z );
+	u = x / sigma;
+	if ( u &lt; 1.0e-8 ) {
+		return LN_TWO_OVER_SQRT_PI + ln( x ) - ln( sigma ) - HALF_LN2;
 	}
+	z = u / SQRT2;
 	if ( z &lt;= 0.5 ) {
 		return ln( erf( z ) );
 	}
@@ -421,7 +430,7 @@ module.exports = logcdf;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-01T18:31:32.553Z
+                at 2026-12-07T18:04:30.844Z
             </div>
         <script src="prettify.js"></script>
         <script>
