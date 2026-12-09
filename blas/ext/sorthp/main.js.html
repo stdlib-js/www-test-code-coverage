@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>217/217</span>
+                <span class='fraction'>223/223</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>41/41</span>
+                <span class='fraction'>45/45</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>217/217</span>
+                <span class='fraction'>223/223</span>
             </div>
         
             
@@ -280,7 +280,14 @@
 <a name='L215'></a><a href='#L215'>215</a>
 <a name='L216'></a><a href='#L216'>216</a>
 <a name='L217'></a><a href='#L217'>217</a>
-<a name='L218'></a><a href='#L218'>218</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L218'></a><a href='#L218'>218</a>
+<a name='L219'></a><a href='#L219'>219</a>
+<a name='L220'></a><a href='#L220'>220</a>
+<a name='L221'></a><a href='#L221'>221</a>
+<a name='L222'></a><a href='#L222'>222</a>
+<a name='L223'></a><a href='#L223'>223</a>
+<a name='L224'></a><a href='#L224'>224</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -460,7 +467,10 @@
 <span class="cline-any cline-yes">56x</span>
 <span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-yes">7x</span>
-<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">40x</span>
 <span class="cline-any cline-yes">40x</span>
 <span class="cline-any cline-yes">40x</span>
@@ -486,11 +496,13 @@
 <span class="cline-any cline-yes">41x</span>
 <span class="cline-any cline-yes">41x</span>
 <span class="cline-any cline-yes">25x</span>
-<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">41x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">47x</span>
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-yes">6x</span>
-<span class="cline-any cline-yes">112x</span>
+<span class="cline-any cline-yes">109x</span>
 <span class="cline-any cline-yes">204x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -533,6 +545,7 @@ var nonCoreShape = require( '@stdlib/ndarray/base/complement-shape' );
 var getDType = require( '@stdlib/ndarray/dtype' );
 var getShape = require( '@stdlib/ndarray/shape' );
 var getOrder = require( '@stdlib/ndarray/order' );
+var ndims = require( '@stdlib/ndarray/base/ndims' );
 var format = require( '@stdlib/string/format' );
 var base = require( './base.js' );
 &nbsp;
@@ -675,7 +688,10 @@ function sorthp( x ) {
 		}
 		// Case: sorthp( x, sortOrder_ndarray )
 		if ( isndarrayLike( o ) ) {
-			// As the operation is performed across all dimensions, `o` is assumed to be a zero-dimensional ndarray...
+			// As the operation is performed across all dimensions, `o` must be a zero-dimensional ndarray...
+			if ( ndims( o ) !== 0 ) {
+				throw new TypeError( 'invalid argument. Second argument must be a zero-dimensional ndarray.' );
+			}
 			return base( x, o );
 		}
 		// Case: sorthp( x, opts )
@@ -700,9 +716,11 @@ function sorthp( x ) {
 	}
 	// Case: sorthp( x, sortOrder_ndarray, opts )
 	else if ( isndarrayLike( o ) ) {
-		// When not provided `dims`, the operation is performed across all dimensions and `o` is assumed to be a zero-dimensional ndarray; when `dims` is provided, we need to broadcast `o` to match the shape of the non-core dimensions...
+		// When not provided `dims`, the operation is performed across all dimensions and `o` must be a zero-dimensional ndarray; when `dims` is provided, we need to broadcast `o` to match the shape of the non-core dimensions...
 		if ( hasOwnProp( opts, 'dims' ) ) {
 			o = maybeBroadcastArray( o, nonCoreShape( getShape( x ), opts.dims ) );
+		} else if ( ndims( o ) !== 0 ) {
+			throw new TypeError( 'invalid argument. Second argument must be a zero-dimensional ndarray.' );
 		}
 	} else {
 		throw new TypeError( format( 'invalid argument. Second argument must be either an ndarray, a numeric scalar value, or a supported string. Value: `%s`.', o ) );
@@ -721,7 +739,7 @@ module.exports = sorthp;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-06-15T09:25:04.311Z
+                at 2026-12-09T14:17:06.131Z
             </div>
         <script src="prettify.js"></script>
         <script>
