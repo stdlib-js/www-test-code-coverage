@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>103/103</span>
+                <span class='fraction'>111/111</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>103/103</span>
+                <span class='fraction'>111/111</span>
             </div>
         
             
@@ -166,7 +166,15 @@
 <a name='L101'></a><a href='#L101'>101</a>
 <a name='L102'></a><a href='#L102'>102</a>
 <a name='L103'></a><a href='#L103'>103</a>
-<a name='L104'></a><a href='#L104'>104</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -246,24 +254,32 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">6021x</span>
-<span class="cline-any cline-yes">6021x</span>
-<span class="cline-any cline-yes">6021x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">6021x</span>
-<span class="cline-any cline-yes">3008x</span>
-<span class="cline-any cline-yes">3008x</span>
-<span class="cline-any cline-yes">6021x</span>
-<span class="cline-any cline-yes">3594x</span>
-<span class="cline-any cline-yes">3594x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">3585x</span>
-<span class="cline-any cline-yes">3585x</span>
-<span class="cline-any cline-yes">2426x</span>
-<span class="cline-any cline-yes">6021x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">6022x</span>
+<span class="cline-any cline-yes">6022x</span>
+<span class="cline-any cline-yes">6022x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">6022x</span>
+<span class="cline-any cline-yes">3009x</span>
+<span class="cline-any cline-yes">3009x</span>
+<span class="cline-any cline-yes">6022x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">6022x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">6006x</span>
+<span class="cline-any cline-yes">6006x</span>
+<span class="cline-any cline-yes">6022x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -307,7 +323,15 @@
 &nbsp;
 var isnan = require( '@stdlib/math/base/assert/is-nan' );
 var exp = require( '@stdlib/math/base/special/exp' );
+var PINF = require( '@stdlib/constants/float64/pinf' );
 var MAX_LN = require( '@stdlib/constants/float64/max-ln' );
+var LN2 = require( '@stdlib/constants/float64/ln-two' );
+&nbsp;
+&nbsp;
+// VARIABLES //
+&nbsp;
+var POS_OVERFLOW = MAX_LN + LN2;
+var LARGE = MAX_LN - LN2;
 &nbsp;
 &nbsp;
 // MAIN //
@@ -350,22 +374,22 @@ var MAX_LN = require( '@stdlib/constants/float64/max-ln' );
 * // returns NaN
 */
 function cosh( x ) {
-	var t;
+	var y;
 	if ( isnan( x ) ) {
 		return x;
 	}
 	if ( x &lt; 0.0 ) {
 		x = -x;
 	}
-	if ( x &gt; 21.0 ) {
-		// Avoid premature overflow by evaluating `exp(x/2) * exp(x/2) / 2`:
-		if ( x &gt; MAX_LN ) {
-			t = exp( 0.5 * x );
-			return ( 0.5 * t ) * t;
-		}
-		return exp( x ) / 2.0;
+	if ( x &gt; POS_OVERFLOW ) {
+		return PINF;
 	}
-	return ( exp(x) + exp(-x) ) / 2.0;
+	if ( x &gt;= LARGE ) {
+		y = exp( 0.5 * x );
+		return ( 0.5 * y ) * y;
+	}
+	y = exp( x );
+	return 0.5 * ( y + ( 1.0 / y ) );
 }
 &nbsp;
 &nbsp;
@@ -379,7 +403,7 @@ module.exports = cosh;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-20T13:32:54.908Z
+                at 2026-12-12T07:58:03.982Z
             </div>
         <script src="prettify.js"></script>
         <script>
