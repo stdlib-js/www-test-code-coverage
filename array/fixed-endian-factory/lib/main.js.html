@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">53.49% </span>
+                <span class="strong">53.23% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>658/1230</span>
+                <span class='fraction'>659/1238</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">53.49% </span>
+                <span class="strong">53.23% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>658/1230</span>
+                <span class='fraction'>659/1238</span>
             </div>
         
             
@@ -1293,7 +1293,15 @@
 <a name='L1228'></a><a href='#L1228'>1228</a>
 <a name='L1229'></a><a href='#L1229'>1229</a>
 <a name='L1230'></a><a href='#L1230'>1230</a>
-<a name='L1231'></a><a href='#L1231'>1231</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L1231'></a><a href='#L1231'>1231</a>
+<a name='L1232'></a><a href='#L1232'>1232</a>
+<a name='L1233'></a><a href='#L1233'>1233</a>
+<a name='L1234'></a><a href='#L1234'>1234</a>
+<a name='L1235'></a><a href='#L1235'>1235</a>
+<a name='L1236'></a><a href='#L1236'>1236</a>
+<a name='L1237'></a><a href='#L1237'>1237</a>
+<a name='L1238'></a><a href='#L1238'>1238</a>
+<a name='L1239'></a><a href='#L1239'>1239</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -1384,6 +1392,7 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -2435,6 +2444,13 @@
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -2562,6 +2578,7 @@ var setReadOnly = require( '@stdlib/utils/define-nonenumerable-read-only-propert
 var isPrototypeOf = require( '@stdlib/assert/is-prototype-of' ); // eslint-disable-line stdlib/no-redeclare
 var setReadOnlyAccessor = require( '@stdlib/utils/define-nonenumerable-read-only-accessor' );
 var ArrayBuffer = require( '@stdlib/array/buffer' );
+var Uint8Array = require( '@stdlib/array/uint8' );
 var DataView = require( '@stdlib/array/dataview' );
 var getter = require( '@stdlib/array/base/getter' );
 var accessorGetter = require( '@stdlib/array/base/accessor-getter' );
@@ -3666,6 +3683,9 @@ function factory( dtype ) { // eslint-disable-line max-lines-per-function, stdli
 	*/
 	setReadOnly( TypedArray.prototype, 'with', <span class="fstat-no" title="function not covered" >function copyWith( index, value ) {</span>
 <span class="cstat-no" title="statement not covered" >		var outbuf;</span>
+<span class="cstat-no" title="statement not covered" >		var nbytes;</span>
+<span class="cstat-no" title="statement not covered" >		var dest;</span>
+<span class="cstat-no" title="statement not covered" >		var src;</span>
 <span class="cstat-no" title="statement not covered" >		var buf;</span>
 <span class="cstat-no" title="statement not covered" >		var out;</span>
 <span class="cstat-no" title="statement not covered" >		var len;</span>
@@ -3684,7 +3704,11 @@ function factory( dtype ) { // eslint-disable-line max-lines-per-function, stdli
 <span class="cstat-no" title="statement not covered" >		if ( index &lt; 0 || index &gt;= len ) {</span>
 <span class="cstat-no" title="statement not covered" >			throw new RangeError( format( 'invalid argument. Index argument is out-of-bounds. Value: `%s`.', index ) );</span>
 <span class="cstat-no" title="statement not covered" >		}</span>
-<span class="cstat-no" title="statement not covered" >		out = new this.constructor( flag2byteOrder( this._isLE ), buf.buffer );</span>
+<span class="cstat-no" title="statement not covered" >		nbytes = len * BYTES_PER_ELEMENT;</span>
+<span class="cstat-no" title="statement not covered" >		src = new Uint8Array( buf.buffer, buf.byteOffset, nbytes );</span>
+<span class="cstat-no" title="statement not covered" >		dest = new Uint8Array( new ArrayBuffer( nbytes ) );</span>
+<span class="cstat-no" title="statement not covered" >		dest.set( src );</span>
+<span class="cstat-no" title="statement not covered" >		out = new this.constructor( flag2byteOrder( this._isLE ), dest.buffer );</span>
 <span class="cstat-no" title="statement not covered" >		outbuf = out._buffer;  // eslint-disable-line no-underscore-dangle</span>
 <span class="cstat-no" title="statement not covered" >		outbuf[ SETTER ]( index * BYTES_PER_ELEMENT, value, this._isLE );</span>
 <span class="cstat-no" title="statement not covered" >		return out;</span>
@@ -3760,7 +3784,7 @@ module.exports = factory;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-12T17:55:52.058Z
+                at 2026-12-12T06:22:40.113Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
