@@ -3,15 +3,15 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for lapack/base/dgebak/lib/dgebak.js</title>
+    <title>Code coverage report for dgebak.js</title>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="../../../../prettify.css" />
-    <link rel="stylesheet" href="../../../../base.css" />
-    <link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.png" />
+    <link rel="stylesheet" href="prettify.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style type='text/css'>
         .coverage-summary .sorter {
-            background-image: url(../../../../sort-arrow-sprite.png);
+            background-image: url(sort-arrow-sprite.png);
         }
     </style>
 </head>
@@ -19,13 +19,13 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../../../index.html">All files</a> / <a href="index.html">lapack/base/dgebak/lib</a> dgebak.js</h1>
+        <h1><a href="index.html">All files</a> dgebak.js</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>100/100</span>
+                <span class='fraction'>104/104</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>100/100</span>
+                <span class='fraction'>104/104</span>
             </div>
         
             
@@ -163,7 +163,11 @@
 <a name='L98'></a><a href='#L98'>98</a>
 <a name='L99'></a><a href='#L99'>99</a>
 <a name='L100'></a><a href='#L100'>100</a>
-<a name='L101'></a><a href='#L101'>101</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -234,30 +238,34 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">61x</span>
-<span class="cline-any cline-yes">61x</span>
-<span class="cline-any cline-yes">61x</span>
-<span class="cline-any cline-yes">61x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">71x</span>
+<span class="cline-any cline-yes">71x</span>
+<span class="cline-any cline-yes">71x</span>
+<span class="cline-any cline-yes">71x</span>
+<span class="cline-any cline-yes">71x</span>
 <span class="cline-any cline-yes">13x</span>
 <span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-yes">61x</span>
+<span class="cline-any cline-yes">71x</span>
 <span class="cline-any cline-yes">13x</span>
 <span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-yes">61x</span>
+<span class="cline-any cline-yes">71x</span>
 <span class="cline-any cline-yes">13x</span>
 <span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-yes">61x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">61x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">20x</span>
-<span class="cline-any cline-yes">61x</span>
+<span class="cline-any cline-yes">71x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">71x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">71x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">71x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -266,7 +274,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
 * @license Apache-2.0
 *
-* Copyright (c) 2025 The Stdlib Authors.
+* Copyright (c) 2026 The Stdlib Authors.
 *
 * Licensed under the Apache License, Version 2.0 (the "License");
 * you may not use this file except in compliance with the License.
@@ -288,7 +296,6 @@
 var isLayout = require( '@stdlib/blas/base/assert/is-layout' );
 var isColumnMajor = require( '@stdlib/ndarray/base/assert/is-column-major-string' );
 var max = require( '@stdlib/math/base/special/max' );
-var isRowMajor = require( '@stdlib/ndarray/base/assert/is-row-major-string' );
 var format = require( '@stdlib/string/format' );
 var isOperationSide = require( '@stdlib/blas/base/assert/is-operation-side' );
 var isJob = require( './isjob.js' );
@@ -315,14 +322,16 @@ var base = require( './base.js' );
 * @param {NonNegativeInteger} N - number of rows in matrix `V`
 * @param {NonNegativeInteger} M - number of columns in matrix `V`
 * @param {NonNegativeInteger} ilo - index of leftmost column of the submatrix computed by `dgebal` (zero-based)
-* @param {NonNegativeInteger} ihi - index of rightmost column of the submatrix computed by `dgebal` (zero-based)
-* @param {Float64Array} scale - contains the details of the permutations and scaling factors applied when balancing `V`, computed by `dgebal`
-* @param {Float64Array} V - input matrix
-* @param {integer} LDV - leading dimension of `V`
+* @param {integer} ihi - zero-based index of the rightmost column of the balanced submatrix (`-1` if `N` is zero)
+* @param {Float64Array} scale - zero-based permutation indices and scaling factors returned by `dgebal`
+* @param {Float64Array} V - matrix of eigenvectors of the balanced matrix
+* @param {PositiveInteger} LDV - leading dimension of `V`
 * @throws {TypeError} first argument must be a valid order
 * @throws {TypeError} second argument must be a valid job
 * @throws {TypeError} third argument must be a valid side
-* @throws {RangeError} fourth argument must be greater than or equal to max(1,M)
+* @throws {RangeError} matrix dimensions must be nonnegative
+* @throws {RangeError} submatrix indices must be valid for `N`
+* @throws {RangeError} tenth argument must be at least `max(1,N)` for column-major order or `max(1,M)` for row-major order
 * @returns {Float64Array} `V`
 *
 * @example
@@ -337,6 +346,7 @@ var base = require( './base.js' );
 function dgebak( order, job, side, N, M, ilo, ihi, scale, V, LDV ) {
 	var sa1;
 	var sa2;
+	var s;
 	if ( !isLayout( order ) ) {
 		throw new TypeError( format( 'invalid argument. First argument must be a valid order. Value: `%s`.', order ) );
 	}
@@ -346,15 +356,17 @@ function dgebak( order, job, side, N, M, ilo, ihi, scale, V, LDV ) {
 	if ( !isOperationSide( side ) ) {
 		throw new TypeError( format( 'invalid argument. Third argument must be a valid side. Value: `%s`.', side ) );
 	}
-	if ( isRowMajor( order ) &amp;&amp; LDV &lt; max( 1, M ) ) {
-		throw new RangeError( format( 'invalid argument. Tenth argument must be greater than or equal to max(1,%d). Value: `%d`.', M, LDV ) );
-	}
 	if ( isColumnMajor( order ) ) {
+		s = N;
 		sa1 = 1;
 		sa2 = LDV;
 	} else { // order === 'row-major'
+		s = M;
 		sa1 = LDV;
 		sa2 = 1;
+	}
+	if ( LDV &lt; max( 1, s ) ) {
+		throw new RangeError( format( 'invalid argument. Tenth argument must be greater than or equal to max(1,%d). Value: `%d`.', s, LDV ) );
 	}
 	return base( job, side, N, M, ilo, ihi, scale, 1, 0, V, sa1, sa2, 0 );
 }
@@ -370,16 +382,16 @@ module.exports = dgebak;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-05-23T19:24:09.159Z
+                at 2026-12-14T07:01:33.260Z
             </div>
-        <script src="../../../../prettify.js"></script>
+        <script src="prettify.js"></script>
         <script>
             window.onload = function () {
                 prettyPrint();
             };
         </script>
-        <script src="../../../../sorter.js"></script>
-        <script src="../../../../block-navigation.js"></script>
+        <script src="sorter.js"></script>
+        <script src="block-navigation.js"></script>
     </body>
 </html>
     
