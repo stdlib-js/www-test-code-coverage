@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>82/82</span>
+                <span class='fraction'>95/95</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>2/2</span>
+                <span class='fraction'>10/10</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>82/82</span>
+                <span class='fraction'>95/95</span>
             </div>
         
             
@@ -145,7 +145,20 @@
 <a name='L80'></a><a href='#L80'>80</a>
 <a name='L81'></a><a href='#L81'>81</a>
 <a name='L82'></a><a href='#L82'>82</a>
-<a name='L83'></a><a href='#L83'>83</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -219,9 +232,22 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">61x</span>
-<span class="cline-any cline-yes">61x</span>
-<span class="cline-any cline-yes">61x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">68x</span>
+<span class="cline-any cline-yes">68x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">68x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">68x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">64x</span>
+<span class="cline-any cline-yes">68x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -249,19 +275,20 @@
 &nbsp;
 // MODULES //
 &nbsp;
+var isNonNegativeInteger = require( '@stdlib/assert/is-nonnegative-integer' ).isPrimitive;
+var format = require( '@stdlib/string/format' );
 var base = require( './base.js' );
 &nbsp;
 &nbsp;
 // MAIN //
 &nbsp;
 /**
-* Solves a system of linear equations with a tri diagonal matrix using the LU factorization computed by `dgttrf` and alternative indexing semantics.
+* Solves a system of linear equations with a tridiagonal matrix using the LU factorization computed by `dgttrf` and alternative indexing semantics.
 *
 * ## Notes
 *
-* -   To solve A * X = B (no transpose), use itrans = 0.
-* -   To solve AT * X = B (transpose), use itrans = 1.
-* -   To solve AT * X = B (conjugate transpose = transpose), use itrans = 2.
+* -   To solve `A * X = B`, use `itrans = 0`.
+* -   To solve `A^T * X = B`, use `itrans = 1` (transpose) or `itrans = 2` (conjugate transpose).
 *
 * @param {integer} itrans - specifies the form of the system of equations
 * @param {NonNegativeInteger} N - order of the matrix A
@@ -278,13 +305,16 @@ var base = require( './base.js' );
 * @param {Float64Array} DU2 - elements of the second super-diagonal of U
 * @param {integer} sdu2 - stride length for DU2
 * @param {NonNegativeInteger} odu2 - starting index of DU2
-* @param {Int32Array} IPIV - vector of pivot indices
+* @param {Int32Array} IPIV - vector of zero-based pivot indices
 * @param {integer} si - stride length for IPIV
 * @param {NonNegativeInteger} oi - starting index for IPIV
 * @param {Float64Array} B - right-hand side matrix B, overwritten by the solution matrix X
 * @param {integer} sb1 - stride length for the first dimension of B
 * @param {integer} sb2 - stride for the second dimension of B
 * @param {NonNegativeInteger} ob - starting index of B
+* @throws {RangeError} first argument must be `0`, `1`, or `2`
+* @throws {RangeError} second argument must be a nonnegative integer
+* @throws {RangeError} third argument must be a nonnegative integer
 * @returns {Float64Array} the solution matrix X
 *
 * @example
@@ -302,6 +332,15 @@ var base = require( './base.js' );
 * // out =&gt; &lt;Float64Array&gt;[ ~1.44, ~1.25, ~1.55 ]
 */
 function dgtts2( itrans, N, nrhs, DL, sdl, odl, D, sd, od, DU, sdu, odu, DU2, sdu2, odu2, IPIV, si, oi, B, sb1, sb2, ob ) { // eslint-disable-line max-len, max-params
+	if ( itrans !== 0 &amp;&amp; itrans !== 1 &amp;&amp; itrans !== 2 ) {
+		throw new RangeError( format( 'invalid argument. First argument must be 0, 1, or 2. Value: `%s`.', itrans ) );
+	}
+	if ( !isNonNegativeInteger( N ) ) {
+		throw new RangeError( format( 'invalid argument. Second argument must be a nonnegative integer. Value: `%s`.', N ) );
+	}
+	if ( !isNonNegativeInteger( nrhs ) ) {
+		throw new RangeError( format( 'invalid argument. Third argument must be a nonnegative integer. Value: `%s`.', nrhs ) );
+	}
 	return base( itrans, N, nrhs, DL, sdl, odl, D, sd, od, DU, sdu, odu, DU2, sdu2, odu2, IPIV, si, oi, B, sb1, sb2, ob ); // eslint-disable-line max-len
 }
 &nbsp;
@@ -316,7 +355,7 @@ module.exports = dgtts2;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-07-21T10:28:23.481Z
+                at 2026-12-14T06:53:15.110Z
             </div>
         <script src="prettify.js"></script>
         <script>
