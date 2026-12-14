@@ -3,15 +3,15 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for lapack/base/dlaqr1/lib/dlaqr1.js</title>
+    <title>Code coverage report for dlaqr1.js</title>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="../../../../prettify.css" />
-    <link rel="stylesheet" href="../../../../base.css" />
-    <link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.png" />
+    <link rel="stylesheet" href="prettify.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style type='text/css'>
         .coverage-summary .sorter {
-            background-image: url(../../../../sort-arrow-sprite.png);
+            background-image: url(sort-arrow-sprite.png);
         }
     </style>
 </head>
@@ -19,20 +19,20 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../../../index.html">All files</a> / <a href="index.html">lapack/base/dlaqr1/lib</a> dlaqr1.js</h1>
+        <h1><a href="index.html">All files</a> dlaqr1.js</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>91/91</span>
+                <span class='fraction'>89/89</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>12/12</span>
+                <span class='fraction'>11/11</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>91/91</span>
+                <span class='fraction'>89/89</span>
             </div>
         
             
@@ -152,9 +152,7 @@
 <a name='L87'></a><a href='#L87'>87</a>
 <a name='L88'></a><a href='#L88'>88</a>
 <a name='L89'></a><a href='#L89'>89</a>
-<a name='L90'></a><a href='#L90'>90</a>
-<a name='L91'></a><a href='#L91'>91</a>
-<a name='L92'></a><a href='#L92'>92</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L90'></a><a href='#L90'>90</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -216,30 +214,28 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">28x</span>
-<span class="cline-any cline-yes">28x</span>
-<span class="cline-any cline-yes">28x</span>
-<span class="cline-any cline-yes">28x</span>
-<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">33x</span>
+<span class="cline-any cline-yes">33x</span>
+<span class="cline-any cline-yes">33x</span>
+<span class="cline-any cline-yes">33x</span>
+<span class="cline-any cline-yes">33x</span>
 <span class="cline-any cline-yes">13x</span>
 <span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-yes">28x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">33x</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">28x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">8x</span>
-<span class="cline-any cline-yes">28x</span>
+<span class="cline-any cline-yes">33x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">33x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">33x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -248,7 +244,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
 * @license Apache-2.0
 *
-* Copyright (c) 2025 The Stdlib Authors.
+* Copyright (c) 2026 The Stdlib Authors.
 *
 * Licensed under the Apache License, Version 2.0 (the "License");
 * you may not use this file except in compliance with the License.
@@ -268,9 +264,7 @@
 // MODULES //
 &nbsp;
 var isLayout = require( '@stdlib/blas/base/assert/is-layout' );
-var isRowMajor = require( '@stdlib/ndarray/base/assert/is-row-major-string' );
 var isColumnMajor = require( '@stdlib/ndarray/base/assert/is-column-major-string' );
-var max = require( '@stdlib/math/base/special/max' );
 var format = require( '@stdlib/string/format' );
 var base = require( './base.js' );
 &nbsp;
@@ -282,22 +276,22 @@ var base = require( './base.js' );
 *
 * ## Notes
 *
-* -   It is expected that either `sr1 = sr2` and `si1 + si2 = 0` or `si1 = si2 = 0` (i.e., they represent complex conjugate values).
+* -   The shifts must be real (`si1 = si2 = 0`) or complex conjugates (`sr1 = sr2` and `si1 = -si2`).
 * -   This is useful for starting double implicit shift bulges in the QR algorithm.
 * -   `V` should have at least `N` indexed elements.
 *
 * @param {string} order - storage layout
-* @param {PositiveInteger} N - number of row/columns in `H`
+* @param {PositiveInteger} N - order of the matrix `H`
 * @param {Float64Array} H - input matrix
-* @param {PositiveInteger} LDH - stride of the first dimension of `H` (a.k.a., leading dimension of the matrix `H`)
-* @param {number} sr1 - real part of the first conjugate complex shift
-* @param {number} si1 - imaginary part of the first conjugate complex shift
-* @param {number} sr2 - real part of the second conjugate complex shift
-* @param {number} si2 - imaginary part of the second conjugate complex shift
+* @param {PositiveInteger} LDH - stride between rows of `H` in row-major order or columns in column-major order
+* @param {number} sr1 - real part of the first shift
+* @param {number} si1 - imaginary part of the first shift
+* @param {number} sr2 - real part of the second shift
+* @param {number} si2 - imaginary part of the second shift
 * @param {Float64Array} V - output array
-* @throws {RangeError} second argument must be either 2 or 3
 * @throws {TypeError} first argument must be a valid order
-* @throws {RangeError} fourth argument must be greater than or equal to max(1,N)
+* @throws {RangeError} second argument must be either 2 or 3
+* @throws {RangeError} fourth argument must be greater than or equal to `N`
 * @returns {Float64Array} `V`
 *
 * @example
@@ -316,11 +310,11 @@ function dlaqr1( order, N, H, LDH, sr1, si1, sr2, si2, V ) {
 	if ( !isLayout( order ) ) {
 		throw new TypeError( format( 'invalid argument. First argument must be a valid order. Value: `%s`.', order ) );
 	}
-	if ( isRowMajor( order ) &amp;&amp; LDH &lt; max( 1, N ) ) {
-		throw new RangeError( format( 'invalid argument. Fourth argument must be greater than or equal to max(1,%d). Value: `%d`.', N, LDH ) );
-	}
 	if ( N !== 2 &amp;&amp; N !== 3 ) {
 		throw new RangeError( format( 'invalid argument. Second argument must be either %d or %d. Value: `%d`.', 2, 3, N ) );
+	}
+	if ( LDH &lt; N ) {
+		throw new RangeError( format( 'invalid argument. Fourth argument must be greater than or equal to %d. Value: `%d`.', N, LDH ) );
 	}
 	if ( isColumnMajor( order ) ) {
 		sh1 = 1;
@@ -343,16 +337,16 @@ module.exports = dlaqr1;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-08-19T08:27:01.674Z
+                at 2026-12-14T06:50:43.391Z
             </div>
-        <script src="../../../../prettify.js"></script>
+        <script src="prettify.js"></script>
         <script>
             window.onload = function () {
                 prettyPrint();
             };
         </script>
-        <script src="../../../../sorter.js"></script>
-        <script src="../../../../block-navigation.js"></script>
+        <script src="sorter.js"></script>
+        <script src="block-navigation.js"></script>
     </body>
 </html>
     
