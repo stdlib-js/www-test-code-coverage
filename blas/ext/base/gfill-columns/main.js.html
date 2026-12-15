@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>56/56</span>
+                <span class='fraction'>83/83</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>2/2</span>
+                <span class='fraction'>9/9</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>56/56</span>
+                <span class='fraction'>83/83</span>
             </div>
         
             
@@ -119,7 +119,34 @@
 <a name='L54'></a><a href='#L54'>54</a>
 <a name='L55'></a><a href='#L55'>55</a>
 <a name='L56'></a><a href='#L56'>56</a>
-<a name='L57'></a><a href='#L57'>57</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -166,10 +193,37 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">36x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">15x</span>
+<span class="cline-any cline-yes">36x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -197,7 +251,11 @@
 &nbsp;
 // MODULES //
 &nbsp;
+var resolveLayout = require( '@stdlib/blas/base/layout-resolve-str' );
+var isRowMajor = require( '@stdlib/ndarray/base/assert/is-row-major-string' );
 var stride2offset = require( '@stdlib/strided/base/stride2offset' );
+var max = require( '@stdlib/math/base/special/fast/max' );
+var format = require( '@stdlib/string/format' );
 var ndarray = require( './ndarray.js' );
 &nbsp;
 &nbsp;
@@ -206,25 +264,48 @@ var ndarray = require( './ndarray.js' );
 /**
 * Fills the columns of a strided matrix with a strided array of fill values.
 *
+* @param {(integer|string)} order - storage layout
 * @param {NonNegativeInteger} M - number of rows
 * @param {NonNegativeInteger} N - number of columns
 * @param {Collection} alpha - array of fill values
 * @param {integer} strideA - stride length for `alpha`
 * @param {Collection} x - input array
-* @param {integer} strideX1 - stride length for the rows of `x`
-* @param {integer} strideX2 - stride length for the columns of `x`
+* @param {integer} LDX - stride length for the first dimension of `x` (a.k.a., leading dimension of the matrix `x`)
+* @throws {TypeError} first argument must be a valid order
+* @throws {RangeError} seventh argument must be greater than or equal to max(1,N)
+* @throws {RangeError} seventh argument must be greater than or equal to max(1,M)
 * @returns {Collection} input array
 *
 * @example
 * var x = [ 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ];
 * var alpha = [ 1.0, 2.0, 3.0 ];
 *
-* gfillColumns( 2, 3, alpha, 1, x, 3, 1 );
+* gfillColumns( 'row-major', 2, 3, alpha, 1, x, 3 );
 * // x =&gt; [ 1.0, 2.0, 3.0, 1.0, 2.0, 3.0 ]
 */
-function gfillColumns( M, N, alpha, strideA, x, strideX1, strideX2 ) {
-	var offsetX = stride2offset( M, strideX1 ) + stride2offset( N, strideX2 );
-	return ndarray( M, N, alpha, strideA, stride2offset( N, strideA ), x, strideX1, strideX2, offsetX ); // eslint-disable-line max-len
+function gfillColumns( order, M, N, alpha, strideA, x, LDX ) {
+	var sx1;
+	var sx2;
+	var s;
+	var l;
+&nbsp;
+	l = resolveLayout( order );
+	if ( l === null ) {
+		throw new TypeError( format( 'invalid argument. First argument must be a valid order. Value: `%s`.', order ) );
+	}
+	if ( isRowMajor( l ) ) {
+		s = N;
+		sx1 = LDX;
+		sx2 = 1;
+	} else {
+		s = M;
+		sx1 = 1;
+		sx2 = LDX;
+	}
+	if ( LDX &lt; max( 1, s ) ) {
+		throw new RangeError( format( 'invalid argument. Seventh argument must be greater than or equal to max(1,%d). Value: `%d`.', s, LDX ) );
+	}
+	return ndarray( M, N, alpha, strideA, stride2offset( N, strideA ), x, sx1, sx2, 0 );
 }
 &nbsp;
 &nbsp;
@@ -238,7 +319,7 @@ module.exports = gfillColumns;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-14T12:33:54.197Z
+                at 2026-12-15T06:32:02.983Z
             </div>
         <script src="prettify.js"></script>
         <script>
