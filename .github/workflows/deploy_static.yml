@@ -41,18 +41,13 @@ concurrency:
 
 # Workflow jobs:
 jobs:
-  # Single deploy job since we're just deploying:
-  deploy:
+  # Prepare and upload the site:
+  upload:
     # Define a display name:
-    name: 'Deploy to GitHub Pages'
+    name: 'Upload site'
 
     # Define the type of virtual host machine:
     runs-on: ubuntu-latest
-    
-    # Define environment:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     
     steps:
       # Checkout the repository:
@@ -101,7 +96,24 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
-          
+
+  # Deploy the uploaded site (a separate job ensures that the uploaded artifact is available before deploying):
+  deploy:
+    # Define a display name:
+    name: 'Deploy to GitHub Pages'
+
+    # Ensure the site has been uploaded:
+    needs: upload
+
+    # Define the type of virtual host machine:
+    runs-on: ubuntu-latest
+    
+    # Define environment:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    
+    steps:
       # Deploy to GitHub Pages:
       - name: 'Deploy to GitHub Pages'
         id: deployment
