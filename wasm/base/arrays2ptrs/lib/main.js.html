@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">67.77% </span>
+                <span class="strong">65.24% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>122/180</span>
+                <span class='fraction'>122/187</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">67.77% </span>
+                <span class="strong">65.24% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>122/180</span>
+                <span class='fraction'>122/187</span>
             </div>
         
             
@@ -243,7 +243,14 @@
 <a name='L178'></a><a href='#L178'>178</a>
 <a name='L179'></a><a href='#L179'>179</a>
 <a name='L180'></a><a href='#L180'>180</a>
-<a name='L181'></a><a href='#L181'>181</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a>
+<a name='L187'></a><a href='#L187'>187</a>
+<a name='L188'></a><a href='#L188'>188</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -360,6 +367,13 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -475,7 +489,7 @@ var writeDataView = require( '@stdlib/strided/base/write-dataview' ).ndarray;
 *     -   **nbytes**: number of bytes consumed by **indexed** array elements as stored in module memory.
 *     -   **copy**: boolean indicating whether an array had to be copied to module memory.
 *
-* -   If an array's data is copied to module memory, the data is copied to a contiguous segment of module memory, and the respective array object in the returned array will have unit stride and an offset of zero.
+* -   If an array's data is copied to module memory, the data is copied to a contiguous segment of module memory, and the respective array object in the returned array will have an offset of zero and, if the input array has a non-zero stride, unit stride. If the input array has a stride of zero, only a single element is copied (when the number of indexed elements is greater than zero), and the returned array object retains a stride of zero.
 *
 * @param {Object} ctx - module context
 * @param {Function} ctx.isView - function to check whether an array is a view on a module's memory
@@ -561,7 +575,13 @@ var writeDataView = require( '@stdlib/strided/base/write-dataview' ).ndarray;
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >		// Compute array byte properties:</span>
 <span class="cstat-no" title="statement not covered" >		tmp.BYTES_PER_ELEMENT = bytesPerElement( o.wdtype );</span>
-<span class="cstat-no" title="statement not covered" >		tmp.nbytes = o.length * tmp.BYTES_PER_ELEMENT;</span>
+<span class="cstat-no" title="statement not covered" >		if ( o.length &lt;= 0 ) {</span>
+<span class="cstat-no" title="statement not covered" >			tmp.nbytes = 0;</span>
+<span class="cstat-no" title="statement not covered" >		} else if ( o.stride === 0 ) {</span>
+<span class="cstat-no" title="statement not covered" >			tmp.nbytes = tmp.BYTES_PER_ELEMENT;</span>
+<span class="cstat-no" title="statement not covered" >		} else {</span>
+<span class="cstat-no" title="statement not covered" >			tmp.nbytes = o.length * tmp.BYTES_PER_ELEMENT;</span>
+<span class="cstat-no" title="statement not covered" >		}</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >		// If provided a memory view, resolve the byte offset; otherwise, indicate that the array needs to be copied to module memory...</span>
 <span class="cstat-no" title="statement not covered" >		if ( ctx.isView( o.data ) ) {</span>
@@ -583,13 +603,14 @@ var writeDataView = require( '@stdlib/strided/base/write-dataview' ).ndarray;
 <span class="cstat-no" title="statement not covered" >	for ( i = 0; i &lt; out.length; i++ ) {</span>
 <span class="cstat-no" title="statement not covered" >		o = out[ i ];</span>
 <span class="cstat-no" title="statement not covered" >		if ( o.copy ) {</span>
-<span class="cstat-no" title="statement not covered" >			writeDataView( o.length, o.data, o.stride, o.offset, ctx.view, o.BYTES_PER_ELEMENT, ptr, true ); // eslint-disable-line max-len</span>
-<span class="cstat-no" title="statement not covered" ></span>
+<span class="cstat-no" title="statement not covered" >			if ( o.length &gt; 0 ) {</span>
+<span class="cstat-no" title="statement not covered" >				writeDataView( ( o.stride === 0 ) ? 1 : o.length, o.data, o.stride, o.offset, ctx.view, o.BYTES_PER_ELEMENT, ptr, true ); // eslint-disable-line max-len</span>
+<span class="cstat-no" title="statement not covered" >			}</span>
 <span class="cstat-no" title="statement not covered" >			// Update the array pointer (i.e., byte offset):</span>
 <span class="cstat-no" title="statement not covered" >			o.ptr = ptr;</span>
 <span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >			// Update the stride and offset to reflect that the data is stored contiguously in module memory:</span>
-<span class="cstat-no" title="statement not covered" >			o.stride = 1;</span>
+<span class="cstat-no" title="statement not covered" >			// Update the stride and offset to reflect how the data is stored in module memory:</span>
+<span class="cstat-no" title="statement not covered" >			o.stride = ( o.stride === 0 ) ? 0 : 1;</span>
 <span class="cstat-no" title="statement not covered" >			o.offset = 0;</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >			// Increment the byte offset to mark the start of the next array:</span>
@@ -610,7 +631,7 @@ module.exports = arrays2ptrs;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-10-12T18:16:11.201Z
+                at 2026-12-16T07:15:05.767Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
