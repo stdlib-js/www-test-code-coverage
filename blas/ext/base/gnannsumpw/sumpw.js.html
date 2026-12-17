@@ -363,7 +363,9 @@
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">72x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">72x</span>
 <span class="cline-any cline-yes">72x</span>
 <span class="cline-any cline-yes">72x</span>
@@ -383,7 +385,6 @@
 <span class="cline-any cline-yes">72x</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">4x</span>
-<span class="cline-any cline-yes">68x</span>
 <span class="cline-any cline-yes">68x</span>
 <span class="cline-any cline-yes">72x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -524,7 +525,6 @@
 <span class="cline-any cline-yes">22x</span>
 <span class="cline-any cline-yes">22x</span>
 <span class="cline-any cline-yes">22x</span>
-<span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-yes">18x</span>
@@ -589,21 +589,23 @@ var BLOCKSIZE = 128;
 * @param {Collection} x - input array
 * @param {integer} strideX - stride length for `x`
 * @param {NonNegativeInteger} offsetX - starting index for `x`
-* @param {Collection} out - two-element output array whose first element is the accumulated sum and whose second element is the accumulated number of summed values
-* @param {integer} strideOut - stride length for `out`
-* @param {NonNegativeInteger} offsetOut - starting index for `out`
-* @returns {Collection} output array
+* @param {Collection} sum - array containing an element to which the accumulated sum is added
+* @param {NonNegativeInteger} offsetSum - index of the element in `sum`
+* @param {Collection} count - array containing an element to which the accumulated number of summed values is added
+* @param {NonNegativeInteger} offsetCount - index of the element in `count`
+* @returns {void}
 *
 * @example
 * var x = [ 2.0, 1.0, 2.0, -2.0, -2.0, 2.0, 3.0, 4.0, NaN, NaN ];
-* var out = [ 0.0, 0 ];
+* var sum = [ 0.0 ];
+* var count = [ 0 ];
 *
-* var v = sumpw( 5.0, x, 2, 1, out, 1, 0 );
-* // returns [ 5.0, 4 ]
+* sumpw( 5, x, 2, 1, sum, 0, count, 0 );
+* // sum =&gt; [ 5.0 ]
+* // count =&gt; [ 4 ]
 */
-function sumpw( N, x, strideX, offsetX, out, strideOut, offsetOut ) {
+function sumpw( N, x, strideX, offsetX, sum, offsetSum, count, offsetCount ) {
 	var ix;
-	var io;
 	var s0;
 	var s1;
 	var s2;
@@ -619,17 +621,16 @@ function sumpw( N, x, strideX, offsetX, out, strideOut, offsetOut ) {
 	var i;
 &nbsp;
 	if ( N &lt;= 0 ) {
-		return out;
+		return;
 	}
-	io = offsetOut;
 	ix = offsetX;
 	if ( strideX === 0 ) {
 		if ( isnan( x[ ix ] ) ) <span class="branch-0 cbranch-no" title="branch not covered" >{</span>
-<span class="cstat-no" title="statement not covered" >			return out;</span>
+<span class="cstat-no" title="statement not covered" >			return;</span>
 <span class="cstat-no" title="statement not covered" >		}</span>
-		out[ io ] += x[ ix ] * N;
-		out[ io+strideOut ] += N;
-		return out;
+		sum[ offsetSum ] += x[ ix ] * N;
+		count[ offsetCount ] += N;
+		return;
 	}
 	// Find the first non-NaN element...
 	for ( i = 0; i &lt; N; i++ ) {
@@ -641,7 +642,7 @@ function sumpw( N, x, strideX, offsetX, out, strideOut, offsetOut ) {
 	}
 	// If every element was NaN, we are done...
 	if ( i === N ) {
-		return out;
+		return;
 	}
 	n = 1;
 	s = v;
@@ -664,9 +665,9 @@ function sumpw( N, x, strideX, offsetX, out, strideOut, offsetOut ) {
 	}
 	// If every subsequent element was either NaN or zero, we are done...
 	if ( i === N ) {
-		out[ io ] += s;
-		out[ io+strideOut ] += n;
-		return out;
+		sum[ offsetSum ] += s;
+		count[ offsetCount ] += n;
+		return;
 	}
 	// If we are here, then we found a non-zero element and we no longer have to be concerned about preserving zero's sign...
 &nbsp;
@@ -680,9 +681,9 @@ function sumpw( N, x, strideX, offsetX, out, strideOut, offsetOut ) {
 			}
 			ix += strideX;
 		}
-		out[ io ] += s;
-		out[ io+strideOut ] += n;
-		return out;
+		sum[ offsetSum ] += s;
+		count[ offsetCount ] += n;
+		return;
 	}
 	if ( (N-i) &lt;= BLOCKSIZE ) {
 		// Sum a block with 8 accumulators (by loop unrolling, we lower the effective blocksize to 16)...
@@ -758,19 +759,18 @@ function sumpw( N, x, strideX, offsetX, out, strideOut, offsetOut ) {
 			}
 			ix += strideX;
 		}
-		out[ io ] += s;
-		out[ io+strideOut ] += n;
-		return out;
+		sum[ offsetSum ] += s;
+		count[ offsetCount ] += n;
+		return;
 	}
-	out[ io ] += s;
-	out[ io+strideOut ] += n;
+	sum[ offsetSum ] += s;
+	count[ offsetCount ] += n;
 &nbsp;
 	// Recurse by dividing by two, but avoiding non-multiples of unroll factor...
 	n = floor( (N-i)/2 );
 	n -= n % 8;
-	sumpw( n, x, strideX, ix, out, strideOut, io );
-	sumpw( N-i-n, x, strideX, ix+(n*strideX), out, strideOut, io );
-	return out;
+	sumpw( n, x, strideX, ix, sum, offsetSum, count, offsetCount );
+	sumpw( N-i-n, x, strideX, ix+(n*strideX), sum, offsetSum, count, offsetCount ); // eslint-disable-line max-len
 }
 &nbsp;
 &nbsp;
@@ -784,7 +784,7 @@ module.exports = sumpw;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-04-12T12:02:02.538Z
+                at 2026-12-17T10:13:53.596Z
             </div>
         <script src="prettify.js"></script>
         <script>
