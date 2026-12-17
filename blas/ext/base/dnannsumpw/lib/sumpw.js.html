@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">28.75% </span>
+                <span class="strong">30.29% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>69/240</span>
+                <span class='fraction'>73/241</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">28.75% </span>
+                <span class="strong">30.29% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>69/240</span>
+                <span class='fraction'>73/241</span>
             </div>
         
             
@@ -303,7 +303,8 @@
 <a name='L238'></a><a href='#L238'>238</a>
 <a name='L239'></a><a href='#L239'>239</a>
 <a name='L240'></a><a href='#L240'>240</a>
-<a name='L241'></a><a href='#L241'>241</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L241'></a><a href='#L241'>241</a>
+<a name='L242'></a><a href='#L242'>242</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -367,9 +368,10 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -593,23 +595,26 @@ var BLOCKSIZE = 128;
 * @param {Float64Array} x - input array
 * @param {integer} strideX - stride length for `x`
 * @param {NonNegativeInteger} offsetX - starting index for `x`
-* @param {Float64Array} out - two-element output array whose first element is the accumulated sum and whose second element is the accumulated number of summed values
-* @param {integer} strideOut - stride length for `out`
-* @param {NonNegativeInteger} offsetOut - starting index for `out`
-* @returns {Float64Array} output array
+* @param {Float64Array} sum - array containing an element to which the accumulated sum is added
+* @param {NonNegativeInteger} offsetSum - index of the element in `sum`
+* @param {Int32Array} count - array containing an element to which the accumulated number of summed values is added
+* @param {NonNegativeInteger} offsetCount - index of the element in `count`
+* @returns {void}
 *
 * @example
 * var Float64Array = require( '@stdlib/array/float64' );
+* var Int32Array = require( '@stdlib/array/int32' );
 *
 * var x = new Float64Array( [ 2.0, 1.0, 2.0, -2.0, -2.0, 2.0, 3.0, 4.0, NaN, NaN ] );
-* var out = new Float64Array( [ 0.0, 0 ] );
+* var sum = new Float64Array( 1 );
+* var count = new Int32Array( 1 );
 *
-* var v = sumpw( 5.0, x, 2, 1, out, 1, 0 );
-* // returns &lt;Float64Array&gt;[ 5.0, 4 ]
+* sumpw( 5, x, 2, 1, sum, 0, count, 0 );
+* // sum =&gt; &lt;Float64Array&gt;[ 5.0 ]
+* // count =&gt; &lt;Int32Array&gt;[ 4 ]
 */
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >function sumpw( N, x, strideX, offsetX, out, strideOut, offsetOut ) {</span></span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >function sumpw( N, x, strideX, offsetX, sum, offsetSum, count, offsetCount ) {</span></span>
 <span class="cstat-no" title="statement not covered" >	var ix;</span>
-<span class="cstat-no" title="statement not covered" >	var io;</span>
 <span class="cstat-no" title="statement not covered" >	var s0;</span>
 <span class="cstat-no" title="statement not covered" >	var s1;</span>
 <span class="cstat-no" title="statement not covered" >	var s2;</span>
@@ -625,17 +630,16 @@ var BLOCKSIZE = 128;
 <span class="cstat-no" title="statement not covered" >	var i;</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >	if ( N &lt;= 0 ) {</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
-<span class="cstat-no" title="statement not covered" >	io = offsetOut;</span>
 <span class="cstat-no" title="statement not covered" >	ix = offsetX;</span>
 <span class="cstat-no" title="statement not covered" >	if ( strideX === 0 ) {</span>
 <span class="cstat-no" title="statement not covered" >		if ( isnan( x[ ix ] ) ) {</span>
-<span class="cstat-no" title="statement not covered" >			return out;</span>
+<span class="cstat-no" title="statement not covered" >			return;</span>
 <span class="cstat-no" title="statement not covered" >		}</span>
-<span class="cstat-no" title="statement not covered" >		out[ io ] += x[ ix ] * N;</span>
-<span class="cstat-no" title="statement not covered" >		out[ io+strideOut ] += N;</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		sum[ offsetSum ] += x[ ix ] * N;</span>
+<span class="cstat-no" title="statement not covered" >		count[ offsetCount ] += N;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	// Find the first non-NaN element...</span>
 <span class="cstat-no" title="statement not covered" >	for ( i = 0; i &lt; N; i++ ) {</span>
@@ -647,7 +651,7 @@ var BLOCKSIZE = 128;
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	// If every element was NaN, we are done...</span>
 <span class="cstat-no" title="statement not covered" >	if ( i === N ) {</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	n = 1;</span>
 <span class="cstat-no" title="statement not covered" >	s = v;</span>
@@ -670,9 +674,9 @@ var BLOCKSIZE = 128;
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	// If every subsequent element was either NaN or zero, we are done...</span>
 <span class="cstat-no" title="statement not covered" >	if ( i === N ) {</span>
-<span class="cstat-no" title="statement not covered" >		out[ io ] += s;</span>
-<span class="cstat-no" title="statement not covered" >		out[ io+strideOut ] += n;</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		sum[ offsetSum ] += s;</span>
+<span class="cstat-no" title="statement not covered" >		count[ offsetCount ] += n;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	// If we are here, then we found a non-zero element and we no longer have to be concerned about preserving zero's sign...</span>
 <span class="cstat-no" title="statement not covered" ></span>
@@ -686,9 +690,9 @@ var BLOCKSIZE = 128;
 <span class="cstat-no" title="statement not covered" >			}</span>
 <span class="cstat-no" title="statement not covered" >			ix += strideX;</span>
 <span class="cstat-no" title="statement not covered" >		}</span>
-<span class="cstat-no" title="statement not covered" >		out[ io ] += s;</span>
-<span class="cstat-no" title="statement not covered" >		out[ io+strideOut ] += n;</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		sum[ offsetSum ] += s;</span>
+<span class="cstat-no" title="statement not covered" >		count[ offsetCount ] += n;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
 <span class="cstat-no" title="statement not covered" >	if ( (N-i) &lt;= BLOCKSIZE ) {</span>
 <span class="cstat-no" title="statement not covered" >		// Sum a block with 8 accumulators (by loop unrolling, we lower the effective blocksize to 16)...</span>
@@ -764,19 +768,18 @@ var BLOCKSIZE = 128;
 <span class="cstat-no" title="statement not covered" >			}</span>
 <span class="cstat-no" title="statement not covered" >			ix += strideX;</span>
 <span class="cstat-no" title="statement not covered" >		}</span>
-<span class="cstat-no" title="statement not covered" >		out[ io ] += s;</span>
-<span class="cstat-no" title="statement not covered" >		out[ io+strideOut ] += n;</span>
-<span class="cstat-no" title="statement not covered" >		return out;</span>
+<span class="cstat-no" title="statement not covered" >		sum[ offsetSum ] += s;</span>
+<span class="cstat-no" title="statement not covered" >		count[ offsetCount ] += n;</span>
+<span class="cstat-no" title="statement not covered" >		return;</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
-<span class="cstat-no" title="statement not covered" >	out[ io ] += s;</span>
-<span class="cstat-no" title="statement not covered" >	out[ io+strideOut ] += n;</span>
+<span class="cstat-no" title="statement not covered" >	sum[ offsetSum ] += s;</span>
+<span class="cstat-no" title="statement not covered" >	count[ offsetCount ] += n;</span>
 <span class="cstat-no" title="statement not covered" ></span>
 <span class="cstat-no" title="statement not covered" >	// Recurse by dividing by two, but avoiding non-multiples of unroll factor...</span>
 <span class="cstat-no" title="statement not covered" >	n = floor( (N-i)/2 );</span>
 <span class="cstat-no" title="statement not covered" >	n -= n % 8;</span>
-<span class="cstat-no" title="statement not covered" >	sumpw( n, x, strideX, ix, out, strideOut, io );</span>
-<span class="cstat-no" title="statement not covered" >	sumpw( N-i-n, x, strideX, ix+(n*strideX), out, strideOut, io );</span>
-<span class="cstat-no" title="statement not covered" >	return out;</span>
+<span class="cstat-no" title="statement not covered" >	sumpw( n, x, strideX, ix, sum, offsetSum, count, offsetCount );</span>
+<span class="cstat-no" title="statement not covered" >	sumpw( N-i-n, x, strideX, ix+(n*strideX), sum, offsetSum, count, offsetCount ); // eslint-disable-line max-len</span>
 <span class="cstat-no" title="statement not covered" >}</span>
 &nbsp;
 &nbsp;
@@ -790,7 +793,7 @@ module.exports = sumpw;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-17T10:22:09.912Z
+                at 2026-12-17T16:09:37.302Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
