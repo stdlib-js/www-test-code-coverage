@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">95.29% </span>
+                <span class="strong">95.69% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>81/85</span>
+                <span class='fraction'>89/93</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">95.29% </span>
+                <span class="strong">95.69% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>81/85</span>
+                <span class='fraction'>89/93</span>
             </div>
         
             
@@ -148,7 +148,15 @@
 <a name='L83'></a><a href='#L83'>83</a>
 <a name='L84'></a><a href='#L84'>84</a>
 <a name='L85'></a><a href='#L85'>85</a>
-<a name='L86'></a><a href='#L86'>86</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
@@ -207,27 +215,35 @@
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">2400x</span>
-<span class="cline-any cline-yes">2400x</span>
-<span class="cline-any cline-yes">2400x</span>
-<span class="cline-any cline-yes">2400x</span>
-<span class="cline-any cline-yes">2400x</span>
-<span class="cline-any cline-yes">2400x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">5460x</span>
+<span class="cline-any cline-yes">5460x</span>
+<span class="cline-any cline-yes">5460x</span>
+<span class="cline-any cline-yes">5460x</span>
+<span class="cline-any cline-yes">5460x</span>
+<span class="cline-any cline-yes">5460x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-yes">2400x</span>
+<span class="cline-any cline-yes">5460x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-yes">2400x</span>
-<span class="cline-any cline-yes">776x</span>
-<span class="cline-any cline-yes">776x</span>
-<span class="cline-any cline-yes">2400x</span>
-<span class="cline-any cline-yes">24x</span>
-<span class="cline-any cline-yes">24x</span>
-<span class="cline-any cline-yes">1600x</span>
-<span class="cline-any cline-yes">1600x</span>
-<span class="cline-any cline-yes">1600x</span>
-<span class="cline-any cline-yes">2400x</span>
+<span class="cline-any cline-yes">5460x</span>
+<span class="cline-any cline-yes">932x</span>
+<span class="cline-any cline-yes">932x</span>
+<span class="cline-any cline-yes">5460x</span>
+<span class="cline-any cline-yes">888x</span>
+<span class="cline-any cline-yes">888x</span>
+<span class="cline-any cline-yes">3640x</span>
+<span class="cline-any cline-yes">3640x</span>
+<span class="cline-any cline-yes">3640x</span>
+<span class="cline-any cline-yes">5460x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
@@ -281,6 +297,14 @@ var bd0 = require( './bd0.js' );
 /**
 * Computes the natural logarithm of the binomial probability mass function `C(n,x) p^x q^(n-x)` using Loader's saddle-point method.
 *
+* ## Notes
+*
+* -   In the degenerate cases (`n = 0`, `p = 0`, or `q = 0`), Boost returns the negative of the largest double-precision floating-point number for impossible values of `x`, whereas this function returns `-Infinity`. Both exponentiate to zero, and neither is reached for `x` within the support of the hypergeometric distribution.
+*
+* ## References
+*
+* -   Loader, Catherine. 2000. "Fast and Accurate Computation of Binomial Probabilities." &lt;https://www.r-project.org/doc/reports/CLoader-dbinom-2002.pdf&gt;.
+*
 * @private
 * @param {NonNegativeInteger} x - number of successes (`0 &lt;= x &lt;= n`)
 * @param {NonNegativeInteger} n - number of trials
@@ -325,7 +349,7 @@ module.exports = logBinomialPMF;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-23T19:20:46.245Z
+                at 2026-12-23T20:32:57.618Z
             </div>
         <script src="prettify.js"></script>
         <script>
