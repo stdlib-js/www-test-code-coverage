@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">74.62% </span>
+                <span class="strong">95.52% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>50/67</span>
+                <span class='fraction'>64/67</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>1/1</span>
+                <span class='fraction'>2/2</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">50% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/1</span>
+                <span class='fraction'>1/2</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">74.62% </span>
+                <span class="strong">95.52% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>50/67</span>
+                <span class='fraction'>64/67</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line medium'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -175,23 +175,23 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -242,23 +242,23 @@ var MODE = 'throw';
 * @param {thisArg} thisArg - callback execution context
 * @returns {Function} callback wrapper
 */
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >function wrap( arr, idx, ldims, lidx, cdims, clbk, thisArg ) {</span></span>
-<span class="cstat-no" title="statement not covered" >	put( idx, ldims, lidx, MODE );</span>
-<span class="cstat-no" title="statement not covered" >	return wrapper;</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >	/**</span>
-<span class="cstat-no" title="statement not covered" >	* Invokes a callback function.</span>
-<span class="cstat-no" title="statement not covered" >	*</span>
-<span class="cstat-no" title="statement not covered" >	* @private</span>
-<span class="cstat-no" title="statement not covered" >	* @param {*} v - value</span>
-<span class="cstat-no" title="statement not covered" >	* @param {NonNegativeIntegerArray} cidx - current core iteration indices</span>
-<span class="cstat-no" title="statement not covered" >	* @returns {*} result</span>
-<span class="cstat-no" title="statement not covered" >	*/</span>
-<span class="cstat-no" title="statement not covered" >	function wrapper( v, cidx ) {</span>
+function wrap( arr, idx, ldims, lidx, cdims, clbk, thisArg ) {
+	put( idx, ldims, lidx, MODE );
+	return wrapper;
+&nbsp;
+	/**
+	* Invokes a callback function.
+	*
+	* @private
+	* @param {*} v - value
+	* @param {NonNegativeIntegerArray} cidx - current core iteration indices
+	* @returns {*} result
+	*/
+<span class="fstat-no" title="function not covered" >	function wrapper( v, cidx ) {</span>
 <span class="cstat-no" title="statement not covered" >		put( idx, cdims, cidx, MODE );</span>
 <span class="cstat-no" title="statement not covered" >		return clbk.call( thisArg, v, idx.slice(), arr );</span>
 <span class="cstat-no" title="statement not covered" >	}</span>
-<span class="cstat-no" title="statement not covered" >}</span>
+}
 &nbsp;
 &nbsp;
 // EXPORTS //
@@ -271,7 +271,7 @@ module.exports = wrap;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-10T07:48:02.385Z
+                at 2026-12-24T13:25:59.626Z
             </div>
         <script src="prettify.js"></script>
         <script>
