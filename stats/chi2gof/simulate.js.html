@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>76/76</span>
+                <span class='fraction'>79/79</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>4/4</span>
+                <span class='fraction'>5/5</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>76/76</span>
+                <span class='fraction'>79/79</span>
             </div>
         
             
@@ -139,7 +139,10 @@
 <a name='L74'></a><a href='#L74'>74</a>
 <a name='L75'></a><a href='#L75'>75</a>
 <a name='L76'></a><a href='#L76'>76</a>
-<a name='L77'></a><a href='#L77'>77</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -183,33 +186,36 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">1000x</span>
-<span class="cline-any cline-yes">1000x</span>
-<span class="cline-any cline-yes">1000x</span>
-<span class="cline-any cline-yes">1000x</span>
-<span class="cline-any cline-yes">1000x</span>
-<span class="cline-any cline-yes">1000x</span>
-<span class="cline-any cline-yes">998x</span>
-<span class="cline-any cline-yes">998x</span>
-<span class="cline-any cline-yes">1000x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">101000x</span>
+<span class="cline-any cline-yes">101000x</span>
+<span class="cline-any cline-yes">101000x</span>
+<span class="cline-any cline-yes">55421x</span>
+<span class="cline-any cline-yes">55421x</span>
+<span class="cline-any cline-yes">101000x</span>
+<span class="cline-any cline-yes">100997x</span>
+<span class="cline-any cline-yes">100997x</span>
+<span class="cline-any cline-yes">101000x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -241,6 +247,7 @@ var incrspace = require( '@stdlib/array/base/incrspace' );
 var sample = require( '@stdlib/random/sample' );
 var Float64Array = require( '@stdlib/array/float64' );
 var dfill = require( '@stdlib/blas/ext/base/dfill' );
+var EPS = require( '@stdlib/constants/float64/eps' );
 var tabulate = require( './tabulate.js' );
 var testStatistic = require( './statistic.js' );
 &nbsp;
@@ -264,6 +271,7 @@ function simulate( N, expected, p, stat, nobs, niter ) {
 	var opts;
 	var freq;
 	var cnt;
+	var tol;
 	var v;
 	var i;
 &nbsp;
@@ -274,10 +282,11 @@ function simulate( N, expected, p, stat, nobs, niter ) {
 	};
 	freq = new Float64Array( N );
 	cnt = 1;
+	tol = 100.0 * EPS * stat;
 	for ( i = 0; i &lt; niter; i++ ) {
 		v = sample( pool, opts ); // TODO: use `sample.factory` method once sample pkg is updated
 		freq = tabulate( N, v, 1, freq, 1 );
-		if ( testStatistic( N, freq, 1, expected, 1 ) &gt;= stat ) { // TODO: consider replacing with low-level double-precision strided interface
+		if ( testStatistic( N, freq, 1, expected, 1 ) &gt;= stat - tol ) { // TODO: consider replacing with low-level double-precision strided interface
 			cnt += 1;
 		}
 		if ( i &lt; niter-1 ) {
@@ -298,7 +307,7 @@ module.exports = simulate;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-09-30T19:17:22.970Z
+                at 2026-12-28T19:31:10.756Z
             </div>
         <script src="prettify.js"></script>
         <script>
