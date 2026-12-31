@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">72.3% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>47/65</span>
+                <span class='fraction'>65/65</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
+                <span class='fraction'>4/4</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
                 <span class='fraction'>1/1</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
-                <span class="quiet">Functions</span>
-                <span class='fraction'>0/1</span>
-            </div>
-        
-            
-            <div class='fl pad1y space-right2'>
-                <span class="strong">72.3% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>47/65</span>
+                <span class='fraction'>65/65</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line medium'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -170,24 +170,24 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -235,24 +235,24 @@ var PINF = require( '@stdlib/constants/float64/pinf' );
 * @param {NonNegativeInteger} offsetV - vector index offset
 * @returns {NonNegativeInteger} centroid index
 */
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >function closestCentroid( dist, k, ndims, C, strideC, offsetC, V, strideV, offsetV ) { // eslint-disable-line max-len</span></span>
-<span class="cstat-no" title="statement not covered" >	var cd;</span>
-<span class="cstat-no" title="statement not covered" >	var c;</span>
-<span class="cstat-no" title="statement not covered" >	var d;</span>
-<span class="cstat-no" title="statement not covered" >	var i;</span>
-<span class="cstat-no" title="statement not covered" ></span>
-<span class="cstat-no" title="statement not covered" >	cd = PINF;</span>
-<span class="cstat-no" title="statement not covered" >	for ( i = 0; i &lt; k; i++ ) {</span>
-<span class="cstat-no" title="statement not covered" >		// Why the magic number `1`? Because we know that the centroids matrix should be row-major single-segment contiguous.</span>
-<span class="cstat-no" title="statement not covered" >		d = dist( ndims, C, 1, offsetC, V, strideV, offsetV );</span>
-<span class="cstat-no" title="statement not covered" >		if ( d &lt; cd ) {</span>
-<span class="cstat-no" title="statement not covered" >			cd = d;</span>
-<span class="cstat-no" title="statement not covered" >			c = i;</span>
-<span class="cstat-no" title="statement not covered" >		}</span>
-<span class="cstat-no" title="statement not covered" >		offsetC += strideC;</span>
-<span class="cstat-no" title="statement not covered" >	}</span>
-<span class="cstat-no" title="statement not covered" >	return c;</span>
-<span class="cstat-no" title="statement not covered" >}</span>
+function closestCentroid( dist, k, ndims, C, strideC, offsetC, V, strideV, offsetV ) { // eslint-disable-line max-len
+	var cd;
+	var c;
+	var d;
+	var i;
+&nbsp;
+	cd = PINF;
+	for ( i = 0; i &lt; k; i++ ) {
+		// Why the magic number `1`? Because we know that the centroids matrix should be row-major single-segment contiguous.
+		d = dist( ndims, C, 1, offsetC, V, strideV, offsetV );
+		if ( d &lt; cd ) {
+			cd = d;
+			c = i;
+		}
+		offsetC += strideC;
+	}
+	return c;
+}
 &nbsp;
 &nbsp;
 // EXPORTS //
@@ -265,7 +265,7 @@ module.exports = closestCentroid;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-04-19T21:04:14.466Z
+                at 2026-12-31T17:03:32.379Z
             </div>
         <script src="prettify.js"></script>
         <script>
