@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>89/89</span>
+                <span class='fraction'>98/98</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>11/11</span>
+                <span class='fraction'>14/14</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>89/89</span>
+                <span class='fraction'>98/98</span>
             </div>
         
             
@@ -152,7 +152,16 @@
 <a name='L87'></a><a href='#L87'>87</a>
 <a name='L88'></a><a href='#L88'>88</a>
 <a name='L89'></a><a href='#L89'>89</a>
-<a name='L90'></a><a href='#L90'>90</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -218,24 +227,33 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">3014x</span>
-<span class="cline-any cline-yes">3014x</span>
-<span class="cline-any cline-yes">3014x</span>
-<span class="cline-any cline-yes">3014x</span>
-<span class="cline-any cline-yes">3014x</span>
-<span class="cline-any cline-yes">3014x</span>
-<span class="cline-any cline-yes">3014x</span>
-<span class="cline-any cline-yes">3010x</span>
-<span class="cline-any cline-yes">3014x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3019x</span>
+<span class="cline-any cline-yes">3019x</span>
+<span class="cline-any cline-yes">3019x</span>
+<span class="cline-any cline-yes">3019x</span>
+<span class="cline-any cline-yes">3019x</span>
+<span class="cline-any cline-yes">3019x</span>
+<span class="cline-any cline-yes">3019x</span>
+<span class="cline-any cline-yes">3019x</span>
+<span class="cline-any cline-yes">3019x</span>
+<span class="cline-any cline-yes">3015x</span>
+<span class="cline-any cline-yes">3019x</span>
 <span class="cline-any cline-yes">9x</span>
 <span class="cline-any cline-yes">9x</span>
-<span class="cline-any cline-yes">3014x</span>
+<span class="cline-any cline-yes">3019x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3002x</span>
-<span class="cline-any cline-yes">3002x</span>
-<span class="cline-any cline-yes">3002x</span>
-<span class="cline-any cline-yes">3014x</span>
+<span class="cline-any cline-yes">3007x</span>
+<span class="cline-any cline-yes">3007x</span>
+<span class="cline-any cline-yes">3019x</span>
+<span class="cline-any cline-yes">2103x</span>
+<span class="cline-any cline-yes">2103x</span>
+<span class="cline-any cline-yes">157x</span>
+<span class="cline-any cline-yes">157x</span>
+<span class="cline-any cline-yes">2103x</span>
+<span class="cline-any cline-yes">2850x</span>
+<span class="cline-any cline-yes">3019x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -263,9 +281,10 @@
 &nbsp;
 // MODULES //
 &nbsp;
+var isnan = require( '@stdlib/math/base/assert/is-nan' );
 var erfc = require( '@stdlib/math/base/special/erfc' );
 var sqrt = require( '@stdlib/math/base/special/sqrt' );
-var isnan = require( '@stdlib/math/base/assert/is-nan' );
+var lowerTail = require( './lower_tail.js' );
 &nbsp;
 &nbsp;
 // MAIN //
@@ -310,6 +329,8 @@ var isnan = require( '@stdlib/math/base/assert/is-nan' );
 function cdf( x, mu, sigma ) {
 	var denom;
 	var xc;
+	var z;
+&nbsp;
 	if (
 		isnan( x ) ||
 		isnan( mu ) ||
@@ -323,6 +344,12 @@ function cdf( x, mu, sigma ) {
 	}
 	denom = sigma * sqrt( 2.0 );
 	xc = x - mu;
+	if ( xc &lt; 0.0 ) {
+		z = -xc / sigma;
+		if ( z &gt;= 38.0 ) {
+			return lowerTail( z );
+		}
+	}
 	return 0.5 * erfc( -xc/denom );
 }
 &nbsp;
@@ -337,7 +364,7 @@ module.exports = cdf;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-09-15T08:25:33.568Z
+                at 2027-01-01T12:45:38.328Z
             </div>
         <script src="prettify.js"></script>
         <script>
