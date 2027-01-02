@@ -41,18 +41,13 @@ concurrency:
 
 # Workflow jobs:
 jobs:
-  # Single deploy job since we're just deploying:
-  deploy:
+  # Prepare and upload the site:
+  upload:
     # Define a display name:
-    name: 'Deploy to GitHub Pages'
+    name: 'Upload site'
 
     # Define the type of virtual host machine:
     runs-on: ubuntu-latest
-    
-    # Define environment:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     
     steps:
       # Checkout the repository:
@@ -80,7 +75,7 @@ jobs:
           git fetch --all
 
           # Create worktrees for all branches:
-          for remote_branch in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/ | grep -v 'HEAD'); do
+          for remote_branch in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/ | grep -vE '^origin(/HEAD|/main)?$'); do
             local_branch="${remote_branch#origin/}"
             echo "Checking out branch $local_branch"
             git worktree add "$local_branch" "$remote_branch"
@@ -101,7 +96,24 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
-          
+
+  # Deploy the uploaded site (a separate job ensures that the uploaded artifact is available before deploying):
+  deploy:
+    # Define a display name:
+    name: 'Deploy to GitHub Pages'
+
+    # Ensure the site has been uploaded:
+    needs: upload
+
+    # Define the type of virtual host machine:
+    runs-on: ubuntu-latest
+    
+    # Define environment:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    
+    steps:
       # Deploy to GitHub Pages:
       - name: 'Deploy to GitHub Pages'
         id: deployment
